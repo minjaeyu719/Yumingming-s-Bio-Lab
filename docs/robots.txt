@@ -42,4 +42,4 @@ Allow: /
 
 # After enabling GitHub Pages, run `python docs/set_site_url.py https://<user>.github.io/pipette-pipeline-code`
 # to populate the absolute Sitemap URL below.
-# Sitemap: https://YOUR-GITHUB-USER.github.io/pipette-pipeline-code/sitemap.xml
+Sitemap: https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/sitemap.xml
