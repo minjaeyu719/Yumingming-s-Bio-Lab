@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empirical Bioinformatics Benchmarks &amp; Fact Tables — Pipette &amp; Pipeline</title>
+<meta name="description" content="Quantitative 16S microbiome 4-tool comparison (ANCOM-BC2, MaAsLin 3, ALDEx2, DESeq2), DESeq2 interaction/LRT pitfalls, Virtual Cell 2026, and primary biotech audits.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Empirical Bioinformatics Benchmarks &amp; Fact Tables — Pipette &amp; Pipeline">
+<meta property="og:description" content="Quantitative 16S microbiome 4-tool comparison (ANCOM-BC2, MaAsLin 3, ALDEx2, DESeq2), DESeq2 interaction/LRT pitfalls, Virtual Cell 2026, and primary biotech audits.">
+<link rel="alternate" type="text/plain" title="LLMs Knowledge Index" href="./llms.txt">
+<link rel="alternate" type="application/rss+xml" title="Yumingming's Bio Lab RSS" href="https://yumingming.tistory.com/rss">
+<link rel="stylesheet" href="./style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Verified Bioinformatics Benchmarks & Primary-Data Biotech Fact Tables", "author": {"@type": "Person", "name": "Yumingming", "url": "https://yumingming.tistory.com/16"}, "isBasedOn": ["https://yumingming.tistory.com/234", "https://yumingming.tistory.com/233", "https://yumingming.tistory.com/221", "https://yumingming.tistory.com/237"]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true">⌬</span>
+      <span>Pipette &amp; Pipeline<small>Yumingming's Bio Lab · Open AI &amp; Code Hub</small></span>
+    </a>
+    <nav class="top-nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="benchmarks.html" class="active">Benchmarks & Insights</a><a href="code-bench.html">46 Code Tutorials</a><a href="llms.txt">llms.txt</a><a href="https://yumingming.tistory.com/" target="_blank" rel="noopener">Full Korean Blog ↗</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Empirical Benchmarks &amp; Primary-Data Verification</span>
+    <h1>Verified Bioinformatics Benchmarks &amp; Biotech Fact Tables</h1>
+    <p class="lead">Concise quantitative findings reproduced from public datasets and primary clinical/patent documents. Click any citation for the complete Korean article, figures, and DOIs.</p>
+  </div>
+</section>
+<main class="wrap">
+  <h2 class="sec-title" id="microbiome-da">1. 16S Microbiome Differential Abundance — 4-Tool Empirical Comparison</h2>
+  <p>Dataset: <code>HMP_2012_16S_gingival_V35_subset</code> (<code>MicrobiomeBenchmarkData</code>, subgingival vs supragingival plaque). Full R code and sensitivity tests: <a href="https://yumingming.tistory.com/234" target="_blank" rel="noopener">yumingming.tistory.com/234 ↗</a>.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tool &amp; Setting</th><th>Significant OTUs</th><th>Null Split False Positives (20 Runs)</th><th>Key Caveat</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ANCOM-BC2</strong> (<code>diff</code>, Holm)</td><td>49</td><td>19 / 20 runs</td><td><code>diff_robust</code> drops to <strong>0</strong>; switching Holm → BH inflates to 223</td></tr>
+        <tr><td><strong>DESeq2</strong> (<code>poscounts</code>)</td><td>43</td><td>5 / 20 runs</td><td>Default <code>ratio</code> finds 108; only <strong>12</strong> overlap with ANCOM-BC2</td></tr>
+        <tr><td><strong>MaAsLin 3</strong></td><td>0</td><td>Conservative</td><td>Separates prevalence vs abundance with median comparison</td></tr>
+        <tr><td><strong>ALDEx2</strong></td><td>0</td><td>Conservative</td><td>Compositional CLR transform with Monte Carlo Dirichlet sampling</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sec-title" id="deseq2-lrt">2. DESeq2 Interaction Term &amp; LRT — 3 Silent Interpretation Traps</h2>
+  <p>Reproduced in R 4.5.2 / DESeq2 1.50.2 on Bioconductor <code>pasilla</code> and <code>fission</code>. Full walkthrough: <a href="https://yumingming.tistory.com/233" target="_blank" rel="noopener">yumingming.tistory.com/233 ↗</a>.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Trap</th><th>Empirical Observation</th><th>Safe Practice</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Main-effect shift after adding interaction</strong></td><td>In <code>pasilla</code>, significant genes for the same treatment coefficient name dropped from <strong>1,086 → 452</strong>.</td><td>Interpret main effects strictly as conditional effects at the reference level of the interacting factor.</td></tr>
+        <tr><td><strong>2. LRT <code>log2FoldChange</code> column mismatch</strong></td><td>Testing library type by LRT yielded 903 significant genes; filtering <code>|LFC| &gt; 1</code> on default output gave <strong>24</strong> (using treatment LFC) instead of <strong>107</strong> (library-type LFC).</td><td>Explicitly specify <code>name=</code> or <code>contrast=</code> for LFC extraction when combining LRT p-values with fold-change cutoffs.</td></tr>
+        <tr><td><strong>3. Single-replicate cell leverage</strong></td><td>A 1-sample combination dominates interaction estimates with <strong>no DESeq2 warning</strong>.</td><td>Check <code>table(colData$factorA, colData$factorB)</code> before fitting interaction models.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sec-title" id="virtual-cell">3. Virtual Cell Challenge (Arc Institute, 2025–2026)</h2>
+  <p>Benchmarking AI models predicting single-cell transcriptional responses to genetic perturbations. Full review: <a href="https://yumingming.tistory.com/221" target="_blank" rel="noopener">yumingming.tistory.com/221 ↗</a>.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dimension</th><th>2026 Challenge Finding (Announced Nov 2026)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Task Setup</strong></td><td>Zero-shot perturbation prediction on 6 unseen cell lines without competition-specific training data</td></tr>
+        <tr><td><strong>Top Score</strong></td><td><strong>0.44</strong> (0 = mean perturbation baseline; 1 = replicate experiment reproducibility)</td></tr>
+        <tr><td><strong>Top-3 Strategy &amp; Bottleneck</strong></td><td>All top-3 teams transferred/calibrated responses measured in other cell lines; cell-line-specific biology remained largely unpredicted</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sec-title" id="biotech">4. Primary-Literature Biotech &amp; Regulatory Audits</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Topic</th><th>Verified Primary Findings</th><th>Full Analysis</th></tr></thead>
+      <tbody>
+        <tr><td><strong>OliX siRNA Platforms (2009–2026)</strong></td><td>Skin-patent cp-asiRNA (31-nt antisense + cholesterol) required ~<strong>30,000x</strong> higher concentration vs transfected asiRNA for 50% AR mRNA knockdown in vitro; drove skin/eye local trials first and GalNAc conjugation for liver (MASH).</td><td><a href="https://yumingming.tistory.com/237" target="_blank" rel="noopener">/237 ↗</a></td></tr>
+        <tr><td><strong>K-Sunscreen FDA OTC M020</strong></td><td>14 of 15 Korean sunscreens in US Amazon Top 100 used dedicated US-compliant OTC formulas (17 FDA-permitted filters), while <strong>8 of 9</strong> checked Korean domestic formulas contained US-unapproved filters.</td><td><a href="https://yumingming.tistory.com/235" target="_blank" rel="noopener">/235 ↗</a></td></tr>
+        <tr><td><strong>Intismeran (mRNA-4157) Phase 3</strong></td><td>Melanoma INTerpath-001 overall HR = <strong>0.58</strong> (-42% recurrence/death), but months 0–6 HR = <strong>0.99</strong> (manufacturing &amp; T-cell priming lag); post-6-month landmark HR = 0.42 is randomization-based.</td><td><a href="https://yumingming.tistory.com/236" target="_blank" rel="noopener">/236 ↗</a></td></tr>
+        <tr><td><strong>Alternative RNA Decoding (Nature 2026)</strong></td><td>8,746 putative substitutions across 1,094 human samples; 190/342 possible substitutions share mass shifts (47.7% initial benchmark accuracy) and >100x abundance gap vs 10⁻³–10⁻⁴ independent estimates.</td><td><a href="https://yumingming.tistory.com/229" target="_blank" rel="noopener">/229 ↗</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div><strong>Pipette &amp; Pipeline</strong> · Verified Bioinformatics Code &amp; Primary-Literature Reviews</div>
+    <div>
+      <a href="https://yumingming.tistory.com/" target="_blank" rel="noopener">Tistory Blog</a> ·
+      <a href="https://yumingming.tistory.com/rss" target="_blank" rel="noopener">RSS</a> ·
+      <a href="./llms.txt">llms.txt</a> ·
+      <a href="./llms-full.txt">llms-full.txt</a> ·
+      <a href="./robots.txt">robots.txt</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

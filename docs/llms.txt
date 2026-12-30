@@ -1,0 +1,82 @@
+# Pipette & Pipeline — Yumingming's Bio Lab (Open AI & Code Hub)
+
+> Verified bioinformatics code (R/Bioconductor, Python, NGS CLI), primary-literature reviews (with DOIs), and biotech/pharma technical analyses. Full Korean articles live at https://yumingming.tistory.com/ (233 published posts). Because Tistory blocks AI crawlers at the platform level, this GitHub Pages hub provides open, structured summaries, empirical benchmark tables, and runnable scripts with direct citations to each primary post.
+
+- **Full Blog (Korean)**: https://yumingming.tistory.com/
+- **RSS Feed**: https://yumingming.tistory.com/rss
+- **About & Methodology**: https://yumingming.tistory.com/16
+- **Author Credentials**: PhD in Bioconvergence Engineering, BSc in Microbiology (Wet Lab + Dry Lab)
+- **Extended Knowledge Index**: ./llms-full.txt
+- **Interactive Benchmarks Page**: ./benchmarks.html
+- **Complete 46-Tutorial Code Index**: ./code-bench.html
+
+## Flagship Empirical Benchmarks & Original Analyses
+
+- [16S Microbiome Differential Abundance 4-Tool Benchmark (ANCOM-BC2 vs MaAsLin 3 vs ALDEx2 vs DESeq2)](https://yumingming.tistory.com/234): Running 4 R tools on the same HMP gingival 16S dataset yielded 0–49 significant OTUs (ANCOM-BC2 `diff` 49 vs `diff_robust` 0; DESeq2 `poscounts` 43 vs `ratio` 108, only 12 overlapping with ANCOM-BC2; MaAsLin 3 and ALDEx2 both 0). Across 20 null random splits, ANCOM-BC2 `diff` produced false positives in 19/20 runs and DESeq2 in 5/20 runs. Runnable R script in `03-microbiome-16s/CB-047-microbiome-da-tools/post_code.R`.
+- [DESeq2 Interaction Term & LRT: 3 Silent Interpretation Traps](https://yumingming.tistory.com/233): Adding an interaction term changes the meaning of main-effect coefficients (`pasilla` significant genes drop 1,086 → 452 for the same coefficient name). In `test="LRT"`, the `log2FoldChange` column shows the last design coefficient rather than the tested term (`|LFC|>1` filtering yields 24 vs true 107 genes). Single-replicate cells skew interactions silently without warnings. Script in `01-rnaseq-deg/CB-046-deseq2-interaction-lrt/post_code.R`.
+- [12 Reproducible RNA-seq DEG Errors (DESeq2, edgeR, limma)](https://yumingming.tistory.com/231): 24 runnable bad/fix R scripts (`E01`–`E12`) on Bioconductor `airway`, covering non-integer count errors, silent factor reference reversal flipping `log2FoldChange` signs, sample order mismatches, and low-expression filtering. Scripts in `01-rnaseq-deg/CB-045-deg-troubleshooting/`.
+- [Virtual Cell AI — 2025 & 2026 Virtual Cell Challenge Review](https://yumingming.tistory.com/221): In Arc Institute's 2026 zero-shot unseen-cell-line perturbation challenge (announced Nov 2026), the #1 model scored 0.44 (0 = mean baseline, 1 = replicate experiment). All top-3 teams adapted perturbations measured in other cell lines; cell-line-specific responses remained largely unpredicted.
+- [OliX Pharmaceuticals 17-Year Molecular Evolution: Clinical Molecules Are Not 2009 asiRNA](https://yumingming.tistory.com/237): 2009 asiRNA shortened the sense strand to 16 nt for strand selection; skin-patent cp-asiRNA extended the antisense strand to 31 nt and conjugated cholesterol for carrier-free uptake, requiring ~30,000x higher concentration in vitro vs lipid-transfected asiRNA for 50% AR mRNA knockdown—explaining local (skin/eye) first trials and GalNAc conjugation for liver (MASH).
+- [K-Sunscreen & US FDA OTC M020 Regulation Audit](https://yumingming.tistory.com/235): Among 15 Korean sunscreen products in the US Amazon Top 100 (Oct 2026), 14 were dedicated US formulations complying with FDA's 17 permitted OTC filters, whereas 8 of 9 checked Korean domestic formulations contained UV filters not approved in the US.
+- [Intismeran (mRNA-4157) Melanoma Phase 3 (INTerpath-001) Analysis](https://yumingming.tistory.com/236): Overall recurrence/death HR = 0.58 (42% reduction) vs pembrolizumab alone, but months 0–6 showed HR = 0.99 due to bespoke mRNA manufacturing and T-cell induction lag; post-6-month HR = 0.42 reflects randomization-based landmarking rather than completion of all 9 doses.
+- [Alternative RNA Decoding (Nature 2026, 8,746 Substitutions) Critical Verification](https://yumingming.tistory.com/229): Examines mass-spectrometry ambiguity (190 of 342 amino-acid substitutions share mass shifts; primary search benchmark accuracy 47.7%) and a >100x abundance gap vs independent 10^-3–10^-4 error-rate estimates.
+
+## Code Bench — All 46 Verified Bioinformatics Tutorials (Korean + Runnable Code)
+
+- [CB-001 — R ggplot2로 volcano plot 그리기: RNA-seq DEG 결과 시각화](https://yumingming.tistory.com/10) (전사체·후성유전체)
+- [CB-002 — QIIME2 사용법, Docker 설치부터 16S rRNA 분석(DADA2·diversity·taxonomy)까지](https://yumingming.tistory.com/17) (마이크로바이옴)
+- [CB-003 — Phyloseq로 마이크로바이옴 분석하기 — R에서 QIIME2 결과의 다양성·조성 시각화](https://yumingming.tistory.com/23) (마이크로바이옴)
+- [CB-004 — DESeq2로 RNA-seq 차등발현(DEG) 분석하기 — 카운트부터 볼케이노까지 (R 실전)](https://yumingming.tistory.com/32) (전사체·후성유전체)
+- [CB-005 — clusterProfiler로 GO·KEGG·GSEA 농축분석하기 — DEG 목록의 생물학적 의미 해석 (R 실전)](https://yumingming.tistory.com/37) (전사체·후성유전체)
+- [CB-006 — Seurat 사용법, pbmc3k로 배우는 단일세포 RNA-seq 분석(QC·클러스터링·세포 유형 주석)](https://yumingming.tistory.com/49) (전사체·후성유전체)
+- [CB-007 — R로 카플란-마이어 생존곡선 그리기, log-rank 검정과 Cox 회귀 (survival 패키지)](https://yumingming.tistory.com/59) (환경·기초)
+- [CB-008 — ComplexHeatmap으로 발현 히트맵 그리기 — z-score부터 주석·분할까지 (R 실전)](https://yumingming.tistory.com/63) (환경·기초)
+- [CB-009 — 주성분분석(PCA)으로 RNA-seq 샘플 QC하기 — vst·plotPCA·prcomp·배치효과 (R 실전)](https://yumingming.tistory.com/69) (전사체·후성유전체)
+- [CB-010 — edgeR로 RNA-seq 차등발현(DEG) 분석하기 — DESeq2와 무엇이 다른가 (R 실전)](https://yumingming.tistory.com/77) (전사체·후성유전체)
+- [CB-011 — WGCNA로 유전자 공발현 네트워크 분석하기 — 모듈부터 허브 유전자까지 (R 실전)](https://yumingming.tistory.com/84) (전사체·후성유전체)
+- [CB-012 — GEOquery로 GEO 공개 발현 데이터 받아서 재분석하기 (R 실전)](https://yumingming.tistory.com/87) (환경·기초)
+- [CB-013 — limma-voom으로 RNA-seq 차등발현(DEG) 분석하기 — DESeq2·edgeR과 무엇이 다른가 (R 실전)](https://yumingming.tistory.com/88) (전사체·후성유전체)
+- [CB-014 — ggplot2 기초 — 바이오 데이터 그래프 그리기 (산점도·막대·박스플롯, R 실전)](https://yumingming.tistory.com/91) (환경·기초)
+- [CB-015 — tximport 사용법, salmon·kallisto 정량값을 DESeq2로 불러오기 (R 실전)](https://yumingming.tistory.com/92) (전사체·후성유전체)
+- [CB-016 — dplyr·tidyr로 생물 데이터 정리하기 — 발현행렬 결합·집계·형식 변환 (R 실전)](https://yumingming.tistory.com/93) (환경·기초)
+- [CB-017 — pheatmap으로 발현 히트맵 빠르게 그리기 — z-score·클러스터링·주석 (R 실전)](https://yumingming.tistory.com/94) (환경·기초)
+- [CB-018 — R로 기초 통계 검정하기 — t-검정·ANOVA·상관·비모수 (R 실전)](https://yumingming.tistory.com/98) (환경·기초)
+- [CB-019 — GSVA로 샘플별 경로 활성 점수 매기기 (R 실전)](https://yumingming.tistory.com/102) (전사체·후성유전체)
+- [CB-020 — pROC 사용법, ROC 곡선·AUC와 DeLong 검정(DeLong test), 최적 컷오프 계산 (R)](https://yumingming.tistory.com/106) (통합 오믹스·AI)
+- [CB-021 — monocle3로 단일세포 궤적·슈도타임 분석하기 (R 실전)](https://yumingming.tistory.com/111) (전사체·후성유전체)
+- [CB-022 — Biopython 입문 — FASTA·FASTQ 파싱부터 서열 통계까지 (Python for Bio)](https://yumingming.tistory.com/115) (환경·기초)
+- [CB-023 — pandas로 생물 데이터 정제하기 — 발현 행렬·메타데이터 실전 패턴 (Python for Bio)](https://yumingming.tistory.com/116) (환경·기초)
+- [CB-024 — scanpy 사용법, 단일세포 RNA-seq QC부터 UMAP·Leiden 군집화까지 (Python)](https://yumingming.tistory.com/117) (전사체·후성유전체)
+- [CB-025 — FastQC·fastp로 시퀀싱 리드 품질검사·트리밍 (NGS Pipelines 1)](https://yumingming.tistory.com/118) (유전체·변이)
+- [CB-026 — BWA-MEM·STAR 사용법, FASTQ에서 BAM까지 리드 정렬 (NGS Pipelines 2)](https://yumingming.tistory.com/119) (유전체·변이)
+- [CB-027 — GATK으로 변이 호출하기 — BAM에서 VCF까지 (NGS Pipelines 3)](https://yumingming.tistory.com/120) (유전체·변이)
+- [CB-028 — matplotlib·seaborn으로 생물 데이터 시각화 — 볼케이노 플롯·히트맵·박스플롯 그리기](https://yumingming.tistory.com/129) (환경·기초)
+- [CB-029 — scikit-learn으로 생물 데이터 머신러닝 — 분류·교차검증·ROC](https://yumingming.tistory.com/136) (통합 오믹스·AI)
+- [CB-030 — numpy·scipy로 생물 데이터 분석하기 — 배열 연산·가설검정](https://yumingming.tistory.com/142) (환경·기초)
+- [CB-031 — samtools·bcftools 사용법, BAM 정렬·인덱싱과 VCF 변이 필터링](https://yumingming.tistory.com/148) (유전체·변이)
+- [CB-032 — pydeseq2로 RNA-seq 차등발현 분석하기 — R 없이 파이썬으로 실행하는 DESeq2 (카운트부터 볼케이노 플롯까지)](https://yumingming.tistory.com/154) (전사체·후성유전체)
+- [CB-033 — salmon으로 전사체 정량 — 유사정렬·RNA-seq 업스트림](https://yumingming.tistory.com/160) (전사체·후성유전체)
+- [CB-034 — gseapy 설치와 사용법, 파이썬으로 ORA(enrichr)와 GSEA(prerank) 실행하기](https://yumingming.tistory.com/166) (전사체·후성유전체)
+- [CB-035 — Snakemake로 재현 가능한 NGS 파이프라인 만들기 — rule·wildcard·DAG](https://yumingming.tistory.com/172) (환경·기초)
+- [CB-037 — bedtools 설치(conda)와 사용법, intersect·merge·coverage·closest 예제와 BED 포맷](https://yumingming.tistory.com/183) (유전체·변이)
+- [CB-038 — deeptools — 정렬된 리드를 신호 트랙으로: bamCoverage·computeMatrix·plotHeatmap](https://yumingming.tistory.com/189) (전사체·후성유전체)
+- [CB-039 — featureCounts·htseq-count 사용법 — BAM에서 유전자별 리드 카운트 만들기(RNA-seq 발현 정량)](https://yumingming.tistory.com/195) (전사체·후성유전체)
+- [CB-040 — MACS2 피크 호출 — 정렬된 BAM에서 ChIP-seq·ATAC-seq 피크 찾기(callpeak·narrowPeak)](https://yumingming.tistory.com/201) (전사체·후성유전체)
+- [CB-041 — snpEff·VEP 변이 주석 실전 — VCF에 유전자·영향·임상 주석 달기(ANN·CSQ·gnomAD)](https://yumingming.tistory.com/207) (유전체·변이)
+- [CB-042 — MultiQC 실전 — FastQC·STAR·samtools·featureCounts 로그를 리포트 하나로 집계·해석](https://yumingming.tistory.com/213) (환경·기초)
+- [CB-043 — pysam 사용법, 파이썬으로 BAM·VCF·FASTA 다루기(fetch 좌표계·pileup·필터링)](https://yumingming.tistory.com/219) (유전체·변이)
+- [CB-044 — Nextflow·nf-core 사용법, DSL2 채널·프로세스와 nf-core/rnaseq 실행](https://yumingming.tistory.com/225) (환경·기초)
+- [CB-045 — DESeq2·edgeR·limma 에러 12가지 해결, RNA-seq 차등발현 분석에서 자주 막히는 곳](https://yumingming.tistory.com/231) (전사체·후성유전체)
+- [CB-046 — DESeq2 교호작용(교호항, interaction) 해석과 LRT, 에러 없이 실행돼도 잘못 해석하기 쉬운 3곳](https://yumingming.tistory.com/233) (전사체·후성유전체)
+- [CB-047 — ANCOM-BC2·MaAsLin 3·ALDEx2·DESeq2 비교, 같은 16S에서 유의 OTU 0~49개](https://yumingming.tistory.com/234) (마이크로바이옴)
+
+## Most-Read Bio Glossary & Experiment Guides
+
+- [Clinical Trials Phase 1, 2, 3 Differences (Participants, Duration, Success Rates, 2a/2b)](https://yumingming.tistory.com/74)
+- [IHC vs IF (Immunohistochemistry vs Immunofluorescence)](https://yumingming.tistory.com/181)
+- [16S rRNA Sequencing Principles, Variable Regions, OTU vs ASV](https://yumingming.tistory.com/42)
+- [PCR vs qPCR vs RT-PCR Comparison](https://yumingming.tistory.com/6)
+- [RNA-seq Normalization: TPM, RPKM, FPKM, TMM, DESeq2 Size Factors](https://yumingming.tistory.com/97)
+- [BLAST Interpretation: E-value, Bit Score, Query Coverage](https://yumingming.tistory.com/147)
+- [siRNA Therapeutics Principles, 9 FDA-Approved Drugs, GalNAc & LNP Delivery](https://yumingming.tistory.com/25)
+- [Prime Editing Principles, pegRNA, vs Cas9 & Base Editing](https://yumingming.tistory.com/100)
