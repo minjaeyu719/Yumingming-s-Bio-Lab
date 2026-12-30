@@ -2,6 +2,8 @@
 
 Verified, reproducible **R / Bioconductor, Python, and NGS CLI** analysis scripts accompanying **[Yumingming's Bio Lab (Pipette & Pipeline)](https://yumingming.tistory.com/)**.
 
+🌐 **Open Web & AI Search Hub**: [minjaeyu719.github.io/Yumingming-s-Bio-Lab](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/) · [`llms.txt`](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/llms.txt) · [Empirical Benchmarks](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/benchmarks.html)
+
 > **직접 실행해 검증한 RNA-seq·단일세포·마이크로바이옴·유전체 분석 코드 모음**  
 > Every script in this repository has been executed on public benchmark datasets (`airway`, `pasilla`, `HMP 2012 16S`, `pbmc3k`, `GEO`) and paired with step-by-step explanations and pitfalls on the blog.
 
@@ -95,6 +97,7 @@ BiocManager::install(c('DESeq2', 'edgeR', 'limma', 'clusterProfiler', 'GSVA', 'a
 ## Blog & Contact
 
 - **Blog**: [Yumingming's Bio Lab (Pipette & Pipeline)](https://yumingming.tistory.com/)
+- **Open Web & AI Search Hub**: [https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/) (`llms.txt` · Empirical Benchmarks · Searchable 46-Tutorial Index)
 - **RSS Feed**: `https://yumingming.tistory.com/rss`
 - **About**: [Pipette & Pipeline 소개](https://yumingming.tistory.com/16)
 - **Contact / Bug Reports**: Open a GitHub Issue or email `sscsmy12@gmail.com`
