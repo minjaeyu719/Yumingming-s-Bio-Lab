@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PyDESeq2 0.7.0 vs R DESeq2 Parity Benchmark on airway RNA-seq Data | Pipette &amp; Pipeline</title>
+<meta name="description" content="Direct parity benchmark comparing Python pydeseq2 0.7.0 (Python 3.12.8) against R DESeq2 on airway (22,369 genes): 3,802 of 4,030 R DEGs matched.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="g1Lbu6unSkyQdobM4qBSeyGNvu_WnwdHLbeo2_oMcF8">
+<meta name="naver-site-verification" content="4dc08ba0854be2b6abf328d84ae6b72c5b7ab329">
+<link rel="canonical" href="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/pydeseq2-python-rnaseq-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PyDESeq2 0.7.0 vs R DESeq2 Parity Benchmark on airway RNA-seq Data">
+<meta property="og:description" content="Direct parity benchmark comparing Python pydeseq2 0.7.0 (Python 3.12.8) against R DESeq2 on airway (22,369 genes): 3,802 of 4,030 R DEGs matched.">
+<meta property="og:url" content="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/pydeseq2-python-rnaseq-guide.html">
+<link rel="alternate" type="text/plain" title="LLMs Knowledge Index" href="../llms.txt">
+<link rel="stylesheet" href="../style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VV4RRZC03P"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-VV4RRZC03P');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "PyDESeq2 0.7.0 vs R DESeq2 Parity Benchmark on airway RNA-seq Data", "description": "Direct parity benchmark comparing Python pydeseq2 0.7.0 (Python 3.12.8) against R DESeq2 on airway (22,369 genes): 3,802 of 4,030 R DEGs matched.", "url": "https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/pydeseq2-python-rnaseq-guide.html", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "en", "keywords": "PyDESeq2, Python DESeq2, RNA-seq Python, pydeseq2 vs DESeq2, scanpy pandas differential expression", "author": {"@type": "Person", "name": "Yumingming", "url": "https://yumingming.tistory.com/16", "sameAs": ["https://github.com/minjaeyu719/Yumingming-s-Bio-Lab", "https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/", "https://www.linkedin.com/in/minjae-yu/"]}, "isBasedOn": "https://yumingming.tistory.com/154"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">⌬</span>
+      <span>Pipette &amp; Pipeline<small>Yumingming's Bio Lab · Open AI &amp; Code Hub</small></span>
+    </a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="../index.html">Overview</a>
+      <a href="../benchmarks.html" class="active">Benchmarks</a>
+      <a href="../code-bench.html">46 Code Tutorials</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="https://yumingming.tistory.com/154" target="_blank" rel="noopener">Full Korean Article ↗</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">CB-032 · Python for Bio · PyDESeq2 vs R</span>
+    <h1>PyDESeq2 0.7.0 vs R DESeq2 Parity Benchmark on airway RNA-seq Data</h1>
+    <p class="lead">Can Python-native pipelines replace R for bulk RNA-seq differential expression? Benchmarking `pydeseq2 0.7.0` (Python 3.12.8) directly against R DESeq2 on `airway` shows near-identical `log2FoldChange` values and 94.3% DEG agreement.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://yumingming.tistory.com/154" target="_blank" rel="noopener">Read Full Korean Deep Dive &amp; Figures (/154) ↗</a>
+      <a class="btn btn-accent" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/tree/main/01-rnaseq-deg/CB-032-pydeseq2" target="_blank" rel="noopener">View Verified Scripts on GitHub ↗</a>
+      <a class="btn" href="../index.html">← All Briefs</a>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+  <h2 class="sec-title">PyDESeq2 0.7.0 vs R DESeq2 Parity Check (airway, 8 Samples, 22,369 Filtered Genes)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Metric</th><th>Observation</th><th>Notes</th></tr></thead>
+      <tbody><tr><td>DEG Overlap (<code>padj &lt; 0.05</code>)</td><td><strong>3,802 / 4,030</strong> R DEGs matched (94.3%)</td><td>Discordant genes cluster tightly around the <code>padj ≈ 0.05</code> boundary</td></tr><tr><td>Effect sizes (<code>log2FC</code>)</td><td>Nearly identical</td><td>Direct pandas/numpy integration with <code>scanpy</code> and <code>scikit-learn</code></td></tr><tr><td><code>&gt;=2-fold</code> significant DEGs</td><td>1,042 genes</td><td>From 63,677 raw genes after filtering</td></tr><tr><td>Python Version Gotcha</td><td>Requires <strong>Python 3.12+</strong> for <code>0.7.0</code></td><td>Python 3.11 silently installs legacy <code>0.5.4</code> via pip</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2 class="sec-title">Key Takeaways &amp; Practical Guidance</h2>
+  <ul><li>Check <code>pydeseq2.__version__</code> immediately after installation—Python 3.11 users unknowingly land on 0.5.4.</li><li>Runnable Python parity script is included in <code>01-rnaseq-deg/CB-032-pydeseq2/pydeseq2_airway.py</code>.</li></ul>
+
+  <h2 class="sec-title">Quick Code Reference</h2>
+  <pre style="background:#1F2933;color:#F8F5F0;padding:16px 18px;border-radius:10px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.6;"><code>from pydeseq2.dds import DeseqDataSet
+from pydeseq2.ds import DeseqStats
+# Full benchmark script: 01-rnaseq-deg/CB-032-pydeseq2/pydeseq2_airway.py</code></pre>
+
+  <div class="callout">
+    <strong>Full Deep Dive (Korean):</strong> Complete methodological walkthrough, custom 3200×1800 diagrams, sensitivity tables, and primary-literature DOIs are published at <a href="https://yumingming.tistory.com/154" target="_blank" rel="noopener"><strong>https://yumingming.tistory.com/154</strong> ↗</a>.
+  </div>
+
+  <h2 class="sec-title">More Verified Technical Briefs</h2>
+  <ul><li><a href="./16s-differential-abundance-benchmark.html">ANCOM-BC2 vs MaAsLin 3 vs ALDEx2 vs DESeq2: 0 to 49 Significant OTUs on the Same 16S Dataset</a></li><li><a href="./deseq2-interaction-lrt-pitfalls.html">DESeq2 Interaction Term &amp; LRT: 3 Silent Interpretation Traps That Run Without Errors</a></li><li><a href="./rnaseq-deg-12-errors-troubleshooting.html">12 Reproducible RNA-seq DEG Errors in DESeq2, edgeR, and limma (With Runnable Fixes)</a></li><li><a href="./edger-vs-deseq2-vs-limma-voom.html">DESeq2 vs edgeR vs limma-voom: Why Results Diverge—and Converge—on the Same RNA-seq Data</a></li></ul>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <div><strong>Pipette &amp; Pipeline</strong> · Open English Technical Briefs &amp; Verified Bio Code</div>
+    <div>
+      <a href="https://yumingming.tistory.com/" target="_blank" rel="noopener">Korean Blog</a> ·
+      <a href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="../llms.txt">llms.txt</a> ·
+      <a href="../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

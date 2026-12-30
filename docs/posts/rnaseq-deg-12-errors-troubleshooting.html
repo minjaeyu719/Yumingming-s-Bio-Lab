@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 Reproducible RNA-seq DEG Errors in DESeq2, edgeR, and limma (With Runnable Fixes) | Pipette &amp; Pipeline</title>
+<meta name="description" content="24 minimal reproducible bad/fix R scripts (E01–E12) covering common RNA-seq differential expression errors and silent bugs on Bioconductor airway.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="g1Lbu6unSkyQdobM4qBSeyGNvu_WnwdHLbeo2_oMcF8">
+<meta name="naver-site-verification" content="4dc08ba0854be2b6abf328d84ae6b72c5b7ab329">
+<link rel="canonical" href="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/rnaseq-deg-12-errors-troubleshooting.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="12 Reproducible RNA-seq DEG Errors in DESeq2, edgeR, and limma (With Runnable Fixes)">
+<meta property="og:description" content="24 minimal reproducible bad/fix R scripts (E01–E12) covering common RNA-seq differential expression errors and silent bugs on Bioconductor airway.">
+<meta property="og:url" content="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/rnaseq-deg-12-errors-troubleshooting.html">
+<link rel="alternate" type="text/plain" title="LLMs Knowledge Index" href="../llms.txt">
+<link rel="stylesheet" href="../style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VV4RRZC03P"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-VV4RRZC03P');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "12 Reproducible RNA-seq DEG Errors in DESeq2, edgeR, and limma (With Runnable Fixes)", "description": "24 minimal reproducible bad/fix R scripts (E01–E12) covering common RNA-seq differential expression errors and silent bugs on Bioconductor airway.", "url": "https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/rnaseq-deg-12-errors-troubleshooting.html", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "en", "keywords": "DESeq2 errors, some values in assay are not integers, log2FoldChange sign flipped, edgeR errors, limma-voom troubleshooting", "author": {"@type": "Person", "name": "Yumingming", "url": "https://yumingming.tistory.com/16", "sameAs": ["https://github.com/minjaeyu719/Yumingming-s-Bio-Lab", "https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/", "https://www.linkedin.com/in/minjae-yu/"]}, "isBasedOn": "https://yumingming.tistory.com/231"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">⌬</span>
+      <span>Pipette &amp; Pipeline<small>Yumingming's Bio Lab · Open AI &amp; Code Hub</small></span>
+    </a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="../index.html">Overview</a>
+      <a href="../benchmarks.html" class="active">Benchmarks</a>
+      <a href="../code-bench.html">46 Code Tutorials</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="https://yumingming.tistory.com/231" target="_blank" rel="noopener">Full Korean Article ↗</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">CB-045 · RNA-seq · Troubleshooting (24 Scripts)</span>
+    <h1>12 Reproducible RNA-seq DEG Errors in DESeq2, edgeR, and limma (With Runnable Fixes)</h1>
+    <p class="lead">The most dangerous bugs in RNA-seq differential expression are not fatal error messages—they are silent pitfalls like reversed factor reference levels that invert every `log2FoldChange` sign without a single warning.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://yumingming.tistory.com/231" target="_blank" rel="noopener">Read Full Korean Deep Dive &amp; Figures (/231) ↗</a>
+      <a class="btn btn-accent" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/tree/main/01-rnaseq-deg/CB-045-deg-troubleshooting" target="_blank" rel="noopener">View Verified Scripts on GitHub ↗</a>
+      <a class="btn" href="../index.html">← All Briefs</a>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+  <h2 class="sec-title">Selected High-Frequency RNA-seq DEG Errors &amp; Silent Traps (Bioconductor airway)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Case</th><th>Symptom / Error Message</th><th>Verified Fix</th></tr></thead>
+      <tbody><tr><td>Non-integer counts (E01)</td><td><code>some values in assay are not integers</code> from salmon/kallisto estimates</td><td>Import via <code>tximport</code> + <code>DESeqDataSetFromTximport()</code> (preserves transcript length offsets)</td></tr><tr><td>Reversed reference level</td><td>No error thrown; <code>trt</code> becomes reference because <code>&#x27;t&#x27; &lt; &#x27;u&#x27;</code>, flipping all <code>log2FC</code> signs</td><td>Call <code>relevel(dds$dex, ref = &#x27;untrt&#x27;)</code> before <code>DESeq()</code> and check <code>resultsNames(dds)</code></td></tr><tr><td>Sample order mismatch</td><td>Silent wrong pairings or object creation error when columns ≠ <code>colData</code> rows</td><td>Assert <code>stopifnot(all(colnames(cts) == rownames(colData)))</code> before building objects</td></tr><tr><td>Unfiltered low counts</td><td>Inflated multiple-testing burden and noisy dispersion estimates</td><td>Filter low-expression genes (<code>filterByExpr()</code> in edgeR/limma or count threshold in DESeq2)</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2 class="sec-title">Key Takeaways &amp; Practical Guidance</h2>
+  <ul><li>All 12 errors are paired as minimal reproducible scripts (<code>E01-bad.R</code> → <code>E01-fix.R</code> through <code>E12-bad.R</code> → <code>E12-fix.R</code>) on the public <code>airway</code> dataset.</li><li>Running <code>resultsNames(dds)</code> and <code>summary(res)</code> after every DEG run catches the majority of silent direction and filtering mistakes.</li></ul>
+
+  <h2 class="sec-title">Quick Code Reference</h2>
+  <pre style="background:#1F2933;color:#F8F5F0;padding:16px 18px;border-radius:10px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.6;"><code># Reproduce any error and verify its fix directly from the repo:
+# Rscript 01-rnaseq-deg/CB-045-deg-troubleshooting/E01-bad.R
+# Rscript 01-rnaseq-deg/CB-045-deg-troubleshooting/E01-fix.R</code></pre>
+
+  <div class="callout">
+    <strong>Full Deep Dive (Korean):</strong> Complete methodological walkthrough, custom 3200×1800 diagrams, sensitivity tables, and primary-literature DOIs are published at <a href="https://yumingming.tistory.com/231" target="_blank" rel="noopener"><strong>https://yumingming.tistory.com/231</strong> ↗</a>.
+  </div>
+
+  <h2 class="sec-title">More Verified Technical Briefs</h2>
+  <ul><li><a href="./16s-differential-abundance-benchmark.html">ANCOM-BC2 vs MaAsLin 3 vs ALDEx2 vs DESeq2: 0 to 49 Significant OTUs on the Same 16S Dataset</a></li><li><a href="./deseq2-interaction-lrt-pitfalls.html">DESeq2 Interaction Term &amp; LRT: 3 Silent Interpretation Traps That Run Without Errors</a></li><li><a href="./edger-vs-deseq2-vs-limma-voom.html">DESeq2 vs edgeR vs limma-voom: Why Results Diverge—and Converge—on the Same RNA-seq Data</a></li><li><a href="./deseq2-rnaseq-airway-workflow.html">DESeq2 Practical Workflow on Bioconductor airway: Counts to Shrunken Volcano Plot</a></li></ul>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <div><strong>Pipette &amp; Pipeline</strong> · Open English Technical Briefs &amp; Verified Bio Code</div>
+    <div>
+      <a href="https://yumingming.tistory.com/" target="_blank" rel="noopener">Korean Blog</a> ·
+      <a href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="../llms.txt">llms.txt</a> ·
+      <a href="../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

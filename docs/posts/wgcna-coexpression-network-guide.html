@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WGCNA Co-expression Network Analysis in R: GTEx Brain Walkthrough &amp; Why Not to Input Only DEGs | Pipette &amp; Pipeline</title>
+<meta name="description" content="Practical WGCNA walkthrough on 40 GTEx brain samples (16,022 genes -&gt; 13 modules; red module r = 0.52 with donor death type) plus why filtering to DEGs ruins module detection.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="g1Lbu6unSkyQdobM4qBSeyGNvu_WnwdHLbeo2_oMcF8">
+<meta name="naver-site-verification" content="4dc08ba0854be2b6abf328d84ae6b72c5b7ab329">
+<link rel="canonical" href="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/wgcna-coexpression-network-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="WGCNA Co-expression Network Analysis in R: GTEx Brain Walkthrough &amp; Why Not to Input Only DEGs">
+<meta property="og:description" content="Practical WGCNA walkthrough on 40 GTEx brain samples (16,022 genes -&gt; 13 modules; red module r = 0.52 with donor death type) plus why filtering to DEGs ruins module detection.">
+<meta property="og:url" content="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/wgcna-coexpression-network-guide.html">
+<link rel="alternate" type="text/plain" title="LLMs Knowledge Index" href="../llms.txt">
+<link rel="stylesheet" href="../style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VV4RRZC03P"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-VV4RRZC03P');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "WGCNA Co-expression Network Analysis in R: GTEx Brain Walkthrough & Why Not to Input Only DEGs", "description": "Practical WGCNA walkthrough on 40 GTEx brain samples (16,022 genes -> 13 modules; red module r = 0.52 with donor death type) plus why filtering to DEGs ruins module detection.", "url": "https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/wgcna-coexpression-network-guide.html", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "en", "keywords": "WGCNA R tutorial, co-expression network, soft-thresholding power, module eigengene, hub genes, GTEx", "author": {"@type": "Person", "name": "Yumingming", "url": "https://yumingming.tistory.com/16", "sameAs": ["https://github.com/minjaeyu719/Yumingming-s-Bio-Lab", "https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/", "https://www.linkedin.com/in/minjae-yu/"]}, "isBasedOn": "https://yumingming.tistory.com/84"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">⌬</span>
+      <span>Pipette &amp; Pipeline<small>Yumingming's Bio Lab · Open AI &amp; Code Hub</small></span>
+    </a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="../index.html">Overview</a>
+      <a href="../benchmarks.html" class="active">Benchmarks</a>
+      <a href="../code-bench.html">46 Code Tutorials</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="https://yumingming.tistory.com/84" target="_blank" rel="noopener">Full Korean Article ↗</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">CB-011 · Network Biology · WGCNA</span>
+    <h1>WGCNA Co-expression Network Analysis in R: GTEx Brain Walkthrough &amp; Why Not to Input Only DEGs</h1>
+    <p class="lead">Weighted Gene Co-expression Network Analysis (WGCNA) collapses tens of thousands of genes into co-regulated modules and hub genes—but feeding only pre-filtered DEGs breaks the scale-free topology assumption and collapses the network into two trivial up/down clusters.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://yumingming.tistory.com/84" target="_blank" rel="noopener">Read Full Korean Deep Dive &amp; Figures (/84) ↗</a>
+      <a class="btn btn-accent" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/tree/main/02-pathway-network" target="_blank" rel="noopener">View Verified Scripts on GitHub ↗</a>
+      <a class="btn" href="../index.html">← All Briefs</a>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+  <h2 class="sec-title">Verified GTEx Brain WGCNA Run (40 Samples, 16,022 Genes)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Step</th><th>Method / Output</th><th>Practical Rule</th></tr></thead>
+      <tbody><tr><td>Input normalization &amp; filtering</td><td><code>vst()</code> + drop bottom 25% variance → <strong>16,022 genes</strong></td><td>Do NOT restrict input strictly to DEGs (creates artificial 2-module split)</td></tr><tr><td>Module detection</td><td><strong>13 co-expression modules</strong></td><td>Summarize each module by its first principal component (Module Eigengene)</td></tr><tr><td>Trait correlation (FDR-adjusted)</td><td>Only <strong>red module</strong> remained significant (<code>r = 0.52</code>)</td><td>Correlated with donor death type after multiple-comparison correction</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2 class="sec-title">Key Takeaways &amp; Practical Guidance</h2>
+  <ul><li>Soft-thresholding power should balance scale-free topology fit (<code>R^2</code>) with reasonable mean connectivity rather than blindly maximizing power.</li><li>Always adjust module-trait p-values for multiple testing across all module × trait pairs.</li></ul>
+
+  <h2 class="sec-title">Quick Code Reference</h2>
+  <pre style="background:#1F2933;color:#F8F5F0;padding:16px 18px;border-radius:10px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.6;"><code># Full step-by-step R walkthrough (soft power -&gt; modules -&gt; hub genes -&gt; GO enrichment)
+# Tutorial: https://yumingming.tistory.com/84</code></pre>
+
+  <div class="callout">
+    <strong>Full Deep Dive (Korean):</strong> Complete methodological walkthrough, custom 3200×1800 diagrams, sensitivity tables, and primary-literature DOIs are published at <a href="https://yumingming.tistory.com/84" target="_blank" rel="noopener"><strong>https://yumingming.tistory.com/84</strong> ↗</a>.
+  </div>
+
+  <h2 class="sec-title">More Verified Technical Briefs</h2>
+  <ul><li><a href="./16s-differential-abundance-benchmark.html">ANCOM-BC2 vs MaAsLin 3 vs ALDEx2 vs DESeq2: 0 to 49 Significant OTUs on the Same 16S Dataset</a></li><li><a href="./deseq2-interaction-lrt-pitfalls.html">DESeq2 Interaction Term &amp; LRT: 3 Silent Interpretation Traps That Run Without Errors</a></li><li><a href="./rnaseq-deg-12-errors-troubleshooting.html">12 Reproducible RNA-seq DEG Errors in DESeq2, edgeR, and limma (With Runnable Fixes)</a></li><li><a href="./edger-vs-deseq2-vs-limma-voom.html">DESeq2 vs edgeR vs limma-voom: Why Results Diverge—and Converge—on the Same RNA-seq Data</a></li></ul>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <div><strong>Pipette &amp; Pipeline</strong> · Open English Technical Briefs &amp; Verified Bio Code</div>
+    <div>
+      <a href="https://yumingming.tistory.com/" target="_blank" rel="noopener">Korean Blog</a> ·
+      <a href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="../llms.txt">llms.txt</a> ·
+      <a href="../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

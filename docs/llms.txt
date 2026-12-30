@@ -10,6 +10,24 @@
 - **Interactive Benchmarks Page**: ./benchmarks.html
 - **Complete 46-Tutorial Code Index**: ./code-bench.html
 
+## Open English Technical Briefs (Dedicated Crawlable Pages)
+
+- [ANCOM-BC2 vs MaAsLin 3 vs ALDEx2 vs DESeq2: 0 to 49 Significant OTUs on the Same 16S Dataset](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/16s-differential-abundance-benchmark.html) — Companion to https://yumingming.tistory.com/234
+- [DESeq2 Interaction Term & LRT: 3 Silent Interpretation Traps That Run Without Errors](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/deseq2-interaction-lrt-pitfalls.html) — Companion to https://yumingming.tistory.com/233
+- [12 Reproducible RNA-seq DEG Errors in DESeq2, edgeR, and limma (With Runnable Fixes)](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/rnaseq-deg-12-errors-troubleshooting.html) — Companion to https://yumingming.tistory.com/231
+- [DESeq2 vs edgeR vs limma-voom: Why Results Diverge—and Converge—on the Same RNA-seq Data](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/edger-vs-deseq2-vs-limma-voom.html) — Companion to https://yumingming.tistory.com/88
+- [DESeq2 Practical Workflow on Bioconductor airway: Counts to Shrunken Volcano Plot](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/deseq2-rnaseq-airway-workflow.html) — Companion to https://yumingming.tistory.com/32
+- [PyDESeq2 0.7.0 vs R DESeq2 Parity Benchmark on airway RNA-seq Data](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/pydeseq2-python-rnaseq-guide.html) — Companion to https://yumingming.tistory.com/154
+- [WGCNA Co-expression Network Analysis in R: GTEx Brain Walkthrough & Why Not to Input Only DEGs](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/wgcna-coexpression-network-guide.html) — Companion to https://yumingming.tistory.com/84
+- [clusterProfiler in R: GO, KEGG, ORA vs GSEA Enrichment on RNA-seq Results](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/clusterprofiler-go-kegg-gsea-guide.html) — Companion to https://yumingming.tistory.com/37
+- [Virtual Cell Challenge (2025–2026): Why the #1 AI Perturbation Model Scored 0.44](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/virtual-cell-challenge-2026-review.html) — Companion to https://yumingming.tistory.com/221
+- [OliX Pharmaceuticals 17-Year Evolution: Why Clinical cp-asiRNA Differs From 2009 asiRNA](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/olix-asirna-molecular-evolution.html) — Companion to https://yumingming.tistory.com/237
+- [K-Sunscreen & US FDA OTC Monograph M020: Audit of Amazon Top 100 vs Korean Formulas](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/k-sunscreen-fda-otc-m020-audit.html) — Companion to https://yumingming.tistory.com/235
+- [Intismeran (mRNA-4157) Melanoma Phase 3 (INTerpath-001): Overall HR 0.58 vs First 6 Months HR 0.99](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/intismeran-mrna-4157-melanoma-phase3.html) — Companion to https://yumingming.tistory.com/236
+- [Alternative RNA Decoding (Nature 2026, 8,746 Substitutions): What Is Solid vs Still Unresolved](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/alternative-rna-decoding-nature-2026.html) — Companion to https://yumingming.tistory.com/229
+- [Clinical Trials Phase 1, 2, 3 Differences: Real Medians From 25,095 Completed Trials](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/clinical-trials-phase-1-2-3-statistics.html) — Companion to https://yumingming.tistory.com/74
+- [IHC vs IF (Immunohistochemistry vs Immunofluorescence): Principle, Protocol & Clinical Biomarkers](https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/ihc-vs-if-immunostaining-guide.html) — Companion to https://yumingming.tistory.com/181
+
 ## Flagship Empirical Benchmarks & Original Analyses
 
 - [16S Microbiome Differential Abundance 4-Tool Benchmark (ANCOM-BC2 vs MaAsLin 3 vs ALDEx2 vs DESeq2)](https://yumingming.tistory.com/234): Running 4 R tools on the same HMP gingival 16S dataset yielded 0–49 significant OTUs (ANCOM-BC2 `diff` 49 vs `diff_robust` 0; DESeq2 `poscounts` 43 vs `ratio` 108, only 12 overlapping with ANCOM-BC2; MaAsLin 3 and ALDEx2 both 0). Across 20 null random splits, ANCOM-BC2 `diff` produced false positives in 19/20 runs and DESeq2 in 5/20 runs. Runnable R script in `03-microbiome-16s/CB-047-microbiome-da-tools/post_code.R`.

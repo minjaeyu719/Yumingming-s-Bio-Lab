@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DESeq2 vs edgeR vs limma-voom: Why Results Diverge—and Converge—on the Same RNA-seq Data | Pipette &amp; Pipeline</title>
+<meta name="description" content="Side-by-side R 4.5.2 benchmark of DESeq2 1.50.2, edgeR 4.8.2, and limma-voom 3.66.0 on pasilla (7,919 genes) showing how design formula choice matters far more than tool choice.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="g1Lbu6unSkyQdobM4qBSeyGNvu_WnwdHLbeo2_oMcF8">
+<meta name="naver-site-verification" content="4dc08ba0854be2b6abf328d84ae6b72c5b7ab329">
+<link rel="canonical" href="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/edger-vs-deseq2-vs-limma-voom.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DESeq2 vs edgeR vs limma-voom: Why Results Diverge—and Converge—on the Same RNA-seq Data">
+<meta property="og:description" content="Side-by-side R 4.5.2 benchmark of DESeq2 1.50.2, edgeR 4.8.2, and limma-voom 3.66.0 on pasilla (7,919 genes) showing how design formula choice matters far more than tool choice.">
+<meta property="og:url" content="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/edger-vs-deseq2-vs-limma-voom.html">
+<link rel="alternate" type="text/plain" title="LLMs Knowledge Index" href="../llms.txt">
+<link rel="stylesheet" href="../style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VV4RRZC03P"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-VV4RRZC03P');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "DESeq2 vs edgeR vs limma-voom: Why Results Diverge—and Converge—on the Same RNA-seq Data", "description": "Side-by-side R 4.5.2 benchmark of DESeq2 1.50.2, edgeR 4.8.2, and limma-voom 3.66.0 on pasilla (7,919 genes) showing how design formula choice matters far more than tool choice.", "url": "https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/edger-vs-deseq2-vs-limma-voom.html", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "en", "keywords": "DESeq2 vs edgeR vs limma-voom, RNA-seq differential expression comparison, pasilla benchmark, TMM vs median of ratios", "author": {"@type": "Person", "name": "Yumingming", "url": "https://yumingming.tistory.com/16", "sameAs": ["https://github.com/minjaeyu719/Yumingming-s-Bio-Lab", "https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/", "https://www.linkedin.com/in/minjae-yu/"]}, "isBasedOn": "https://yumingming.tistory.com/88"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">⌬</span>
+      <span>Pipette &amp; Pipeline<small>Yumingming's Bio Lab · Open AI &amp; Code Hub</small></span>
+    </a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="../index.html">Overview</a>
+      <a href="../benchmarks.html" class="active">Benchmarks</a>
+      <a href="../code-bench.html">46 Code Tutorials</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="https://yumingming.tistory.com/88" target="_blank" rel="noopener">Full Korean Article ↗</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">CB-013 · RNA-seq · 3-Tool Benchmark</span>
+    <h1>DESeq2 vs edgeR vs limma-voom: Why Results Diverge—and Converge—on the Same RNA-seq Data</h1>
+    <p class="lead">Testing the exact same 7,919 genes in `pasilla` across DESeq2, edgeR, and limma-voom reveals a striking lesson: modeling technical covariates (single-end vs paired-end) aligns all three tools much more than agonizing over which package to pick.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://yumingming.tistory.com/88" target="_blank" rel="noopener">Read Full Korean Deep Dive &amp; Figures (/88) ↗</a>
+      <a class="btn btn-accent" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/tree/main/01-rnaseq-deg/CB-013-limma-voom" target="_blank" rel="noopener">View Verified Scripts on GitHub ↗</a>
+      <a class="btn" href="../index.html">← All Briefs</a>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+  <h2 class="sec-title">Empirical DEG Counts on pasilla (7,919 Genes, FDR &lt; 0.05; R 4.5.2)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Package &amp; Version</th><th>Model &amp; Normalization</th><th>DEGs (`~ condition`)</th><th>DEGs (`~ type + condition`)</th></tr></thead>
+      <tbody><tr><td>DESeq2 1.50.2</td><td>Negative Binomial GLM + median-of-ratios + Wald</td><td>860</td><td>1,112</td></tr><tr><td>edgeR 4.8.2</td><td>Negative Binomial + TMM + Quasi-Likelihood F-test</td><td>684</td><td>1,135</td></tr><tr><td>limma-voom 3.66.0</td><td>log2-CPM precision weights + Empirical Bayes linear model</td><td>670</td><td>1,131</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2 class="sec-title">Key Takeaways &amp; Practical Guidance</h2>
+  <ul><li>Without adjusting for sequencing layout (<code>type</code>), DESeq2 called ~28% more DEGs than limma-voom (860 vs 670).</li><li>Once library layout was added (<code>~ type + condition</code>), all three methods converged within ~2% of each other (1,112 / 1,135 / 1,131).</li><li>Use DESeq2 or edgeR for small-sample standard designs, and limma-voom when sample counts are large or complex blocking/contrasts are needed.</li></ul>
+
+  <h2 class="sec-title">Quick Code Reference</h2>
+  <pre style="background:#1F2933;color:#F8F5F0;padding:16px 18px;border-radius:10px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.6;"><code># Verified standalone scripts in this repository:
+# - DESeq2:     01-rnaseq-deg/CB-004-deseq2/deseq2_airway.R
+# - edgeR:      01-rnaseq-deg/CB-010-edger/post_code.R
+# - limma-voom: 01-rnaseq-deg/CB-013-limma-voom/post_code.R</code></pre>
+
+  <div class="callout">
+    <strong>Full Deep Dive (Korean):</strong> Complete methodological walkthrough, custom 3200×1800 diagrams, sensitivity tables, and primary-literature DOIs are published at <a href="https://yumingming.tistory.com/88" target="_blank" rel="noopener"><strong>https://yumingming.tistory.com/88</strong> ↗</a>.
+  </div>
+
+  <h2 class="sec-title">More Verified Technical Briefs</h2>
+  <ul><li><a href="./16s-differential-abundance-benchmark.html">ANCOM-BC2 vs MaAsLin 3 vs ALDEx2 vs DESeq2: 0 to 49 Significant OTUs on the Same 16S Dataset</a></li><li><a href="./deseq2-interaction-lrt-pitfalls.html">DESeq2 Interaction Term &amp; LRT: 3 Silent Interpretation Traps That Run Without Errors</a></li><li><a href="./rnaseq-deg-12-errors-troubleshooting.html">12 Reproducible RNA-seq DEG Errors in DESeq2, edgeR, and limma (With Runnable Fixes)</a></li><li><a href="./deseq2-rnaseq-airway-workflow.html">DESeq2 Practical Workflow on Bioconductor airway: Counts to Shrunken Volcano Plot</a></li></ul>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <div><strong>Pipette &amp; Pipeline</strong> · Open English Technical Briefs &amp; Verified Bio Code</div>
+    <div>
+      <a href="https://yumingming.tistory.com/" target="_blank" rel="noopener">Korean Blog</a> ·
+      <a href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="../llms.txt">llms.txt</a> ·
+      <a href="../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
