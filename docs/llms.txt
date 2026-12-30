@@ -2,7 +2,10 @@
 
 > Verified bioinformatics code (R/Bioconductor, Python, NGS CLI), primary-literature reviews (with DOIs), and biotech/pharma technical analyses. Full Korean articles live at https://yumingming.tistory.com/ (233 published posts). Because Tistory blocks AI crawlers at the platform level, this GitHub Pages hub provides open, structured summaries, empirical benchmark tables, and runnable scripts with direct citations to each primary post.
 
-- **Full Blog (Korean)**: https://yumingming.tistory.com/
+- **Full Blog (Auto-Translated English)**: https://yumingming.tistory.com/?lang=en
+- **Full Blog (Korean Original)**: https://yumingming.tistory.com/
+- **Free Email Alerts (Follow.it)**: https://follow.it/yumingming-s-bio-lab?leanpub
+- **GitHub Code Repository (41 Scripts)**: https://github.com/minjaeyu719/Yumingming-s-Bio-Lab
 - **RSS Feed**: https://yumingming.tistory.com/rss
 - **About & Methodology**: https://yumingming.tistory.com/16
 - **Author Credentials**: PhD in Bioconvergence Engineering, BSc in Microbiology (Wet Lab + Dry Lab)

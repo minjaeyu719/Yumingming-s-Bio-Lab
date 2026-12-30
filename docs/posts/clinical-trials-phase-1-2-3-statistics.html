@@ -10,10 +10,19 @@
 <meta name="naver-site-verification" content="4dc08ba0854be2b6abf328d84ae6b72c5b7ab329">
 <link rel="canonical" href="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/clinical-trials-phase-1-2-3-statistics.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Clinical Trials Phase 1, 2, 3 Differences: Real Medians From 25,095 Completed Trials">
+<meta property="og:site_name" content="Pipette &amp; Pipeline — Yumingming's Bio Lab">
+<meta property="og:title" content="Clinical Trials Phase 1, 2, 3 Differences: Real Medians From 25,095 Completed Trials | Pipette &amp; Pipeline">
 <meta property="og:description" content="Empirical ClinicalTrials.gov analysis of 25,095 industry-completed drug trials (2015–2025): actual median enrollment (34/89/338), duration (8/22/26 months), oncology vs non-oncology, and Phase 2a/2b transition rates.">
 <meta property="og:url" content="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/clinical-trials-phase-1-2-3-statistics.html">
+<meta property="og:image" content="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Clinical Trials Phase 1, 2, 3 Differences: Real Medians From 25,095 Completed Trials | Pipette &amp; Pipeline">
+<meta name="twitter:description" content="Empirical ClinicalTrials.gov analysis of 25,095 industry-completed drug trials (2015–2025): actual median enrollment (34/89/338), duration (8/22/26 months), oncology vs non-oncology, and Phase 2a/2b transition rates.">
+<meta name="twitter:image" content="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/og-card.png">
 <link rel="alternate" type="text/plain" title="LLMs Knowledge Index" href="../llms.txt">
+<link rel="alternate" type="application/rss+xml" title="Yumingming's Bio Lab RSS" href="https://yumingming.tistory.com/rss">
 <link rel="stylesheet" href="../style.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VV4RRZC03P"></script>
 <script>
@@ -21,22 +30,31 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-VV4RRZC03P');
+document.addEventListener('click', function(e) {
+  var a = e.target && e.target.closest ? e.target.closest('a[data-ev]') : null;
+  if (!a || typeof window.gtag !== 'function') return;
+  gtag('event', a.getAttribute('data-ev'), {
+    label: a.getAttribute('data-label') || a.href,
+    page: location.pathname
+  });
+});
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Clinical Trials Phase 1, 2, 3 Differences: Real Medians From 25,095 Completed Trials", "description": "Empirical ClinicalTrials.gov analysis of 25,095 industry-completed drug trials (2015–2025): actual median enrollment (34/89/338), duration (8/22/26 months), oncology vs non-oncology, and Phase 2a/2b transition rates.", "url": "https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/clinical-trials-phase-1-2-3-statistics.html", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "en", "keywords": "clinical trials phase 1 2 3 differences, phase 2a vs 2b, clinical trial success rate, ClinicalTrials.gov statistics", "author": {"@type": "Person", "name": "Yumingming", "url": "https://yumingming.tistory.com/16", "sameAs": ["https://github.com/minjaeyu719/Yumingming-s-Bio-Lab", "https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/", "https://www.linkedin.com/in/minjae-yu/"]}, "isBasedOn": "https://yumingming.tistory.com/74"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Clinical Trials Phase 1, 2, 3 Differences: Real Medians From 25,095 Completed Trials", "description": "Empirical ClinicalTrials.gov analysis of 25,095 industry-completed drug trials (2015–2025): actual median enrollment (34/89/338), duration (8/22/26 months), oncology vs non-oncology, and Phase 2a/2b transition rates.", "image": "https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/og-card.png", "url": "https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/posts/clinical-trials-phase-1-2-3-statistics.html", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "en", "keywords": "clinical trials phase 1 2 3 differences, phase 2a vs 2b, clinical trial success rate, ClinicalTrials.gov statistics", "author": {"@type": "Person", "name": "Yumingming", "url": "https://yumingming.tistory.com/16", "sameAs": ["https://github.com/minjaeyu719/Yumingming-s-Bio-Lab", "https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/", "https://www.linkedin.com/in/minjae-yu/"]}, "isBasedOn": "https://yumingming.tistory.com/74"}</script>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="../index.html">
       <span class="brand-mark" aria-hidden="true">⌬</span>
-      <span>Pipette &amp; Pipeline<small>Yumingming's Bio Lab · Open AI &amp; Code Hub</small></span>
+      <span>Pipette &amp; Pipeline<small>Yumingming's Bio Lab · Open Bio Code &amp; AI Hub</small></span>
     </a>
     <nav class="top-nav" aria-label="Main navigation">
       <a href="../index.html">Overview</a>
       <a href="../benchmarks.html" class="active">Benchmarks</a>
-      <a href="../code-bench.html">46 Code Tutorials</a>
-      <a href="../llms.txt">llms.txt</a>
-      <a href="https://yumingming.tistory.com/74" target="_blank" rel="noopener">Full Korean Article ↗</a>
+      <a href="../code-bench.html">46 Tutorials</a>
+      <a href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="nav_repo">GitHub ↗</a>
+      <a href="https://follow.it/yumingming-s-bio-lab?leanpub" target="_blank" rel="noopener" class="nav-cta" data-ev="hub_email_alert_click" data-label="nav">✉ Email Alerts</a>
+      <a href="https://yumingming.tistory.com/74?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="nav_blog">Full Article (Auto-EN) ↗</a>
     </nav>
   </div>
 </header>
@@ -46,9 +64,9 @@ gtag('config', 'G-VV4RRZC03P');
     <h1>Clinical Trials Phase 1, 2, 3 Differences: Real Medians From 25,095 Completed Trials</h1>
     <p class="lead">Textbook ranges for clinical trials often diverge from reality. Aggregating 25,095 industry-sponsored completed drug trials on ClinicalTrials.gov (2015–2025) reveals actual median enrollment, timelines, and why Phase 2 is the steepest attrition bottleneck.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="https://yumingming.tistory.com/74" target="_blank" rel="noopener">Read Full Korean Deep Dive &amp; Figures (/74) ↗</a>
-      <a class="btn btn-accent" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab" target="_blank" rel="noopener">View Verified Scripts on GitHub ↗</a>
-      <a class="btn" href="../index.html">← All Briefs</a>
+      <a class="btn btn-primary" href="https://yumingming.tistory.com/74?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="brief_hero_74">Read Full Deep Dive &amp; Figures (Auto-EN) ↗</a>
+      <a class="btn btn-accent" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="brief_hero_BG-047">Browse Code Repository ↗</a>
+      <a class="btn" href="https://yumingming.tistory.com/74" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="brief_kr_74">Korean Original (/74) ↗</a>
     </div>
   </div>
 </section>
@@ -65,18 +83,34 @@ gtag('config', 'G-VV4RRZC03P');
   <ul><li>Healthy volunteers participate in 82% of non-oncology Phase 1 trials but only 7% of oncology Phase 1 trials due to cytotoxicity and irreversible modalities.</li><li>Phase 2a tests Proof-of-Concept (does it work?), while Phase 2b optimizes dose selection before expensive Phase 3 RCTs.</li></ul>
 
   <div class="callout">
-    <strong>Full Deep Dive (Korean):</strong> Complete methodological walkthrough, custom 3200×1800 diagrams, sensitivity tables, and primary-literature DOIs are published at <a href="https://yumingming.tistory.com/74" target="_blank" rel="noopener"><strong>https://yumingming.tistory.com/74</strong> ↗</a>.
+    <strong>Full Deep Dive (Auto-Translated English + Original Korean):</strong> Complete methodological walkthrough, custom 3200×1800 figures, sensitivity tables, and primary-literature DOIs open directly in <strong>in-place English translation</strong> (with all R/Python code preserved verbatim) at
+    <a href="https://yumingming.tistory.com/74?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="brief_callout_74"><strong>yumingming.tistory.com/74?lang=en</strong> ↗</a>
+    (<a href="https://yumingming.tistory.com/74" target="_blank" rel="noopener">Korean original</a>).
   </div>
 
-  <h2 class="sec-title">More Verified Technical Briefs</h2>
-  <ul><li><a href="./16s-differential-abundance-benchmark.html">ANCOM-BC2 vs MaAsLin 3 vs ALDEx2 vs DESeq2: 0 to 49 Significant OTUs on the Same 16S Dataset</a></li><li><a href="./deseq2-interaction-lrt-pitfalls.html">DESeq2 Interaction Term &amp; LRT: 3 Silent Interpretation Traps That Run Without Errors</a></li><li><a href="./rnaseq-deg-12-errors-troubleshooting.html">12 Reproducible RNA-seq DEG Errors in DESeq2, edgeR, and limma (With Runnable Fixes)</a></li><li><a href="./edger-vs-deseq2-vs-limma-voom.html">DESeq2 vs edgeR vs limma-voom: Why Results Diverge—and Converge—on the Same RNA-seq Data</a></li></ul>
+  <h2 class="sec-title">Related Technical Briefs</h2>
+  <ul><li><a href="./ihc-vs-if-immunostaining-guide.html"><strong>IHC vs IF (Immunohistochemistry vs Immunofluorescence): Principle, Protocol &amp; Clinical Biomarkers</strong></a> <span class="muted-sm">(BG-085 · <a href="https://yumingming.tistory.com/181?lang=en" target="_blank" rel="noopener">Auto-EN ↗</a>)</span></li><li><a href="./16s-differential-abundance-benchmark.html"><strong>ANCOM-BC2 vs MaAsLin 3 vs ALDEx2 vs DESeq2: 0 to 49 Significant OTUs on the Same 16S Dataset</strong></a> <span class="muted-sm">(CB-047 · <a href="https://yumingming.tistory.com/234?lang=en" target="_blank" rel="noopener">Auto-EN ↗</a>)</span></li><li><a href="./deseq2-interaction-lrt-pitfalls.html"><strong>DESeq2 Interaction Term &amp; LRT: 3 Silent Interpretation Traps That Run Without Errors</strong></a> <span class="muted-sm">(CB-046 · <a href="https://yumingming.tistory.com/233?lang=en" target="_blank" rel="noopener">Auto-EN ↗</a>)</span></li><li><a href="./rnaseq-deg-12-errors-troubleshooting.html"><strong>12 Reproducible RNA-seq DEG Errors in DESeq2, edgeR, and limma (With Runnable Fixes)</strong></a> <span class="muted-sm">(CB-045 · <a href="https://yumingming.tistory.com/231?lang=en" target="_blank" rel="noopener">Auto-EN ↗</a>)</span></li></ul>
+  <section class="sub-banner" aria-label="Subscribe and follow">
+    <div>
+      <strong>Get new bioinformatics benchmarks &amp; verified R/Python scripts by email</strong>
+      <p>Free RSS-to-email alerts via Follow.it — plus full auto-translated English articles on the main blog.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-accent" href="https://follow.it/yumingming-s-bio-lab?leanpub" target="_blank" rel="noopener" data-ev="hub_email_alert_click" data-label="banner">✉ Subscribe to Email Alerts ↗</a>
+      <a class="btn" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="banner">GitHub Repo ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/minjae-yu/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </section>
 </main>
 <footer>
   <div class="wrap footer-row">
-    <div><strong>Pipette &amp; Pipeline</strong> · Open English Technical Briefs &amp; Verified Bio Code</div>
+    <div><strong>Pipette &amp; Pipeline</strong> · Verified Bioinformatics Code &amp; Primary-Literature Reviews</div>
     <div>
-      <a href="https://yumingming.tistory.com/" target="_blank" rel="noopener">Korean Blog</a> ·
+      <a href="https://yumingming.tistory.com/?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="footer_en">Blog (Auto-EN)</a> ·
+      <a href="https://yumingming.tistory.com/" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="footer_kr">Blog (KR)</a> ·
       <a href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://follow.it/yumingming-s-bio-lab?leanpub" target="_blank" rel="noopener" data-ev="hub_email_alert_click" data-label="footer">Email Alerts</a> ·
+      <a href="https://www.linkedin.com/in/minjae-yu/" target="_blank" rel="noopener">LinkedIn</a> ·
       <a href="../llms.txt">llms.txt</a> ·
       <a href="../sitemap.xml">sitemap.xml</a>
     </div>

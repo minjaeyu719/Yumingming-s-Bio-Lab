@@ -1,155 +1,190 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pipette &amp; Pipeline — Open Bioinformatics Code &amp; Empirical Benchmarks Hub</title>
-<meta name="description" content="Verified R/Bioconductor &amp; Python bioinformatics code (46 tutorials), empirical 16S/RNA-seq benchmarks, and primary-literature biotech reviews.">
+<meta name="description" content="Verified R/Bioconductor &amp; Python bioinformatics code (46 tutorials, 41 scripts), empirical 16S/RNA-seq benchmarks, and 15 open English technical briefs.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="g1Lbu6unSkyQdobM4qBSeyGNvu_WnwdHLbeo2_oMcF8">
 <meta name="naver-site-verification" content="4dc08ba0854be2b6abf328d84ae6b72c5b7ab329">
+<link rel="canonical" href="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pipette &amp; Pipeline — Yumingming's Bio Lab">
+<meta property="og:title" content="Pipette &amp; Pipeline — Open Bioinformatics Code &amp; Empirical Benchmarks Hub">
+<meta property="og:description" content="Verified R/Bioconductor &amp; Python bioinformatics code (46 tutorials, 41 scripts), empirical 16S/RNA-seq benchmarks, and 15 open English technical briefs.">
+<meta property="og:url" content="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/">
+<meta property="og:image" content="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pipette &amp; Pipeline — Open Bioinformatics Code &amp; Empirical Benchmarks Hub">
+<meta name="twitter:description" content="Verified R/Bioconductor &amp; Python bioinformatics code (46 tutorials, 41 scripts), empirical 16S/RNA-seq benchmarks, and 15 open English technical briefs.">
+<meta name="twitter:image" content="https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/og-card.png">
+<link rel="alternate" type="text/plain" title="LLMs Knowledge Index" href="./llms.txt">
+<link rel="alternate" type="application/rss+xml" title="Yumingming's Bio Lab RSS" href="https://yumingming.tistory.com/rss">
+<link rel="stylesheet" href="./style.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VV4RRZC03P"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-VV4RRZC03P');
+document.addEventListener('click', function(e) {
+  var a = e.target && e.target.closest ? e.target.closest('a[data-ev]') : null;
+  if (!a || typeof window.gtag !== 'function') return;
+  gtag('event', a.getAttribute('data-ev'), {
+    label: a.getAttribute('data-label') || a.href,
+    page: location.pathname
+  });
+});
 </script>
-<meta property="og:type" content="website">
-<meta property="og:title" content="Pipette &amp; Pipeline — Open Bioinformatics Code &amp; Empirical Benchmarks Hub">
-<meta property="og:description" content="Verified R/Bioconductor &amp; Python bioinformatics code (46 tutorials), empirical 16S/RNA-seq benchmarks, and primary-literature biotech reviews.">
-<link rel="alternate" type="text/plain" title="LLMs Knowledge Index" href="./llms.txt">
-<link rel="alternate" type="application/rss+xml" title="Yumingming's Bio Lab RSS" href="https://yumingming.tistory.com/rss">
-<link rel="stylesheet" href="./style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Pipette & Pipeline — Open Bioinformatics & Biotech Hub", "description": "Verified R/Python bioinformatics code, empirical benchmarks, and primary-literature reviews accompanying Yumingming's Bio Lab.", "sameAs": ["https://yumingming.tistory.com/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Pipette & Pipeline — Open Bioinformatics & Biotech Hub", "url": "https://minjaeyu719.github.io/Yumingming-s-Bio-Lab/", "description": "Verified R/Python bioinformatics code (46 tutorials), empirical benchmarks, and primary-literature reviews accompanying Yumingming's Bio Lab.", "sameAs": ["https://yumingming.tistory.com/", "https://github.com/minjaeyu719/Yumingming-s-Bio-Lab", "https://www.linkedin.com/in/minjae-yu/"]}</script>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="./index.html">
       <span class="brand-mark" aria-hidden="true">⌬</span>
-      <span>Pipette &amp; Pipeline<small>Yumingming's Bio Lab · Open AI &amp; Code Hub</small></span>
+      <span>Pipette &amp; Pipeline<small>Yumingming's Bio Lab · Open Bio Code &amp; AI Hub</small></span>
     </a>
-    <nav class="top-nav" aria-label="Main navigation"><a href="index.html" class="active">Overview</a><a href="benchmarks.html">Benchmarks & Insights</a><a href="code-bench.html">46 Code Tutorials</a><a href="llms.txt">llms.txt</a><a href="https://yumingming.tistory.com/" target="_blank" rel="noopener">Full Korean Blog ↗</a></nav>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="./index.html" class="active">Overview</a>
+      <a href="./benchmarks.html">Benchmarks</a>
+      <a href="./code-bench.html">46 Tutorials</a>
+      <a href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="nav_repo">GitHub ↗</a>
+      <a href="https://follow.it/yumingming-s-bio-lab?leanpub" target="_blank" rel="noopener" class="nav-cta" data-ev="hub_email_alert_click" data-label="nav">✉ Email Alerts</a>
+      <a href="https://yumingming.tistory.com/?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="nav_blog">Full Blog (Auto-EN) ↗</a>
+    </nav>
   </div>
 </header>
-
 <section class="hero">
   <div class="wrap">
     <span class="eyebrow">Open Bioinformatics &amp; Biotech Knowledge Hub</span>
     <h1>Pipette &amp; Pipeline — Verified Bio Code, Benchmarks &amp; Literature Reviews</h1>
     <p class="lead">
-      직접 실행해 검증한 R·Bioconductor·Python·NGS 분석 코드 46편과 1차 문헌(DOI) 기반 바이오 심층 분석의 오픈 인덱스입니다.
-      Open, AI-crawler-friendly companion hub to <a href="https://yumingming.tistory.com/" target="_blank" rel="noopener"><strong>Yumingming's Bio Lab</strong></a> (233 published posts).
+      Runnable R/Bioconductor, Python, and NGS CLI scripts (46 tutorials, 41 verified scripts) paired with 15 open English technical briefs and primary-literature biotech deep dives. Every link to <a href="https://yumingming.tistory.com/?lang=en" target="_blank" rel="noopener"><strong>Yumingming's Bio Lab</strong></a> (233 posts) opens in <strong>automatic in-place English translation</strong> with all code blocks preserved verbatim.
     </p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="./benchmarks.html">Empirical Benchmarks &amp; Findings</a>
-      <a class="btn btn-accent" href="./code-bench.html">Browse All 46 Code Tutorials</a>
-      <a class="btn" href="./llms.txt">Read llms.txt (AI Index)</a>
-      <a class="btn" href="https://yumingming.tistory.com/" target="_blank" rel="noopener">Full Korean Blog ↗</a>
+      <a class="btn btn-primary" href="https://yumingming.tistory.com/?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="hero_blog_en">Open Full Blog (Auto-EN) ↗</a>
+      <a class="btn" href="./benchmarks.html">Empirical Benchmarks</a>
+      <a class="btn" href="./code-bench.html">All 46 Code Tutorials</a>
+      <a class="btn btn-accent" href="https://follow.it/yumingming-s-bio-lab?leanpub" target="_blank" rel="noopener" data-ev="hub_email_alert_click" data-label="hero">✉ Email Alerts ↗</a>
     </div>
   </div>
 </section>
 <main class="wrap">
   <div class="callout">
-    <strong>Why this open hub exists:</strong> Every script here has been executed on public benchmark datasets (<code>airway</code>, <code>pasilla</code>, <code>HMP 2012 16S</code>, <code>pbmc3k</code>, <code>GEO</code>) and paired with primary-literature citations. Unlike hosted Korean blog platforms that restrict AI search crawlers, this hub provides open <code>robots.txt</code>, <code>llms.txt</code>, structured comparison tables, and direct links to the full Korean articles.
+    <strong>How this ecosystem connects:</strong> Start with an <strong>English Technical Brief</strong> here or run the <strong>verified script on GitHub</strong> (tested on <code>airway</code>, <code>pasilla</code>, <code>HMP 2012 16S</code>, <code>pbmc3k</code>, <code>GEO</code>), then click <strong>Auto-EN ↗</strong> to read the full deep dive, 3200×1800 figures, and primary DOIs on the main blog. Open <code>robots.txt</code> and <a href="./llms.txt"><code>llms.txt</code></a> are enabled for search engines and AI assistants.
   </div>
 
   <h2 class="sec-title">Featured Empirical Benchmarks &amp; Deep Dives</h2>
   <div class="grid">
     <article class="card">
       <span class="badge">CB-047 · Microbiome 16S</span>
-      <h3>ANCOM-BC2 · MaAsLin 3 · ALDEx2 · DESeq2: 0 to 49 Significant OTUs on the Same 16S Data</h3>
-      <p>Empirical 4-tool comparison on HMP gingival 16S data plus 20 null random splits revealing high false-positive rates in default settings (ANCOM-BC2 <code>diff</code> 19/20, DESeq2 5/20).</p>
+      <h3><a href="./posts/16s-differential-abundance-benchmark.html">ANCOM-BC2 vs MaAsLin 3 vs ALDEx2 vs DESeq2: 0 to 49 Significant OTUs on the Same 16S Dataset</a></h3>
+      <p>Empirical R benchmark of ANCOM-BC2, MaAsLin 3, ALDEx2, and DESeq2 on HMP gingival 16S data, plus 20 null random splits revealing high false-positive rates in default settings.</p>
       <div class="card-links">
-        <a href="https://yumingming.tistory.com/234" target="_blank" rel="noopener">Full Article (/234) ↗</a>
-        <a href="./benchmarks.html#microbiome-da">Summary Table</a>
+        <a href="./posts/16s-differential-abundance-benchmark.html">English Brief →</a>
+        <a href="https://yumingming.tistory.com/234?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="card_234">Full Blog (Auto-EN) ↗</a>
+        <a href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/blob/main/03-microbiome-16s/CB-047-microbiome-da-tools/post_code.R" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="card_CB-047">Verified Script ↗</a>
       </div>
     </article>
-
     <article class="card">
-      <span class="badge">CB-046 · RNA-seq DESeq2</span>
-      <h3>DESeq2 Interaction Term &amp; LRT: 3 Silent Traps That Run Without Errors</h3>
-      <p>Verified on <code>pasilla</code> &amp; <code>fission</code>: main-effect shift (1,086 → 452 DEGs), LRT LFC mismatch (24 vs 107 genes), and silent single-replicate cell leverage.</p>
+      <span class="badge">CB-046 · RNA-seq</span>
+      <h3><a href="./posts/deseq2-interaction-lrt-pitfalls.html">DESeq2 Interaction Term &amp; LRT: 3 Silent Interpretation Traps That Run Without Errors</a></h3>
+      <p>Reproducible R 4.5.2 / DESeq2 1.50.2 demonstration on pasilla and fission datasets showing 3 silent traps in multi-factor interaction models and Likelihood Ratio Tests (LRT).</p>
       <div class="card-links">
-        <a href="https://yumingming.tistory.com/233" target="_blank" rel="noopener">Full Article (/233) ↗</a>
-        <a href="./benchmarks.html#deseq2-lrt">Summary Table</a>
+        <a href="./posts/deseq2-interaction-lrt-pitfalls.html">English Brief →</a>
+        <a href="https://yumingming.tistory.com/233?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="card_233">Full Blog (Auto-EN) ↗</a>
+        <a href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/blob/main/01-rnaseq-deg/CB-046-deseq2-interaction-lrt/post_code.R" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="card_CB-046">Verified Script ↗</a>
       </div>
     </article>
-
     <article class="card">
-      <span class="badge">CB-045 · Troubleshooting</span>
-      <h3>12 Reproducible RNA-seq DEG Errors (DESeq2 · edgeR · limma)</h3>
-      <p>24 minimal reproducible R scripts (<code>E01-bad.R</code> → <code>E12-fix.R</code>) on <code>airway</code> covering integer errors, reversed contrast signs, and sample-order traps.</p>
+      <span class="badge">CB-045 · RNA-seq</span>
+      <h3><a href="./posts/rnaseq-deg-12-errors-troubleshooting.html">12 Reproducible RNA-seq DEG Errors in DESeq2, edgeR, and limma (With Runnable Fixes)</a></h3>
+      <p>24 minimal reproducible bad/fix R scripts (E01–E12) covering common RNA-seq differential expression errors and silent bugs on Bioconductor airway.</p>
       <div class="card-links">
-        <a href="https://yumingming.tistory.com/231" target="_blank" rel="noopener">Full Article (/231) ↗</a>
-        <a href="./code-bench.html">All 46 Code Guides</a>
+        <a href="./posts/rnaseq-deg-12-errors-troubleshooting.html">English Brief →</a>
+        <a href="https://yumingming.tistory.com/231?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="card_231">Full Blog (Auto-EN) ↗</a>
+        <a href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/tree/main/01-rnaseq-deg/CB-045-deg-troubleshooting" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="card_CB-045">24 Scripts ↗</a>
       </div>
     </article>
-
     <article class="card">
-      <span class="badge">RN-037 · AI Bio</span>
-      <h3>Virtual Cell Challenge (2025–2026): Why the #1 AI Model Scored 0.44</h3>
-      <p>Zero-shot perturbation prediction on unseen cell lines (Nov 2026): 0 = mean baseline, 1 = replicate. Top-3 teams calibrated known responses rather than predicting cell-specific biology.</p>
+      <span class="badge">RN-037 · AI Biology</span>
+      <h3><a href="./posts/virtual-cell-challenge-2026-review.html">Virtual Cell Challenge (2025–2026): Why the #1 AI Perturbation Model Scored 0.44</a></h3>
+      <p>Critical review of Arc Institute&#x27;s 2025 and 2026 Virtual Cell Challenges (Cell 2025 + Nov 2026 unseen cell-line results), simple baseline debates, and what AI still fails to predict.</p>
       <div class="card-links">
-        <a href="https://yumingming.tistory.com/221" target="_blank" rel="noopener">Full Article (/221) ↗</a>
-        <a href="./benchmarks.html#virtual-cell">Key Findings</a>
+        <a href="./posts/virtual-cell-challenge-2026-review.html">English Brief →</a>
+        <a href="https://yumingming.tistory.com/221?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="card_221">Full Blog (Auto-EN) ↗</a>
+        <a href="./benchmarks.html">Fact Table</a>
       </div>
     </article>
-
     <article class="card">
       <span class="badge">IW-046 · RNA Therapeutics</span>
-      <h3>OliX 17-Year Evolution: Clinical Molecules Are Not 2009 asiRNA</h3>
-      <p>Patent &amp; primary-data comparison of 2009 asiRNA vs cholesterol-conjugated 31-nt cp-asiRNA (30,000x in vitro concentration gap) and GalNAc liver delivery.</p>
+      <h3><a href="./posts/olix-asirna-molecular-evolution.html">OliX Pharmaceuticals 17-Year Evolution: Why Clinical cp-asiRNA Differs From 2009 asiRNA</a></h3>
+      <p>Primary-literature and patent audit (29 sources) tracing OliX&#x27;s structural transition from 2009 asymmetric siRNA to 31-nt cholesterol-conjugated cp-asiRNA (30,000x concentration gap) and GalNAc liver delivery.</p>
       <div class="card-links">
-        <a href="https://yumingming.tistory.com/237" target="_blank" rel="noopener">Full Article (/237) ↗</a>
-        <a href="./benchmarks.html#biotech">Key Findings</a>
+        <a href="./posts/olix-asirna-molecular-evolution.html">English Brief →</a>
+        <a href="https://yumingming.tistory.com/237?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="card_237">Full Blog (Auto-EN) ↗</a>
+        <a href="./benchmarks.html">Fact Table</a>
       </div>
     </article>
-
     <article class="card">
       <span class="badge">IW-045 · Regulatory Science</span>
-      <h3>K-Sunscreen &amp; US FDA OTC M020: 8 of 9 Korean Formulas Use Unapproved Filters</h3>
-      <p>Audit of US Amazon Top 100 K-sunscreens (14/15 dedicated US OTC formulas) vs Korean domestic formulas under FDA Monograph M020 (17 permitted UV filters).</p>
+      <h3><a href="./posts/k-sunscreen-fda-otc-m020-audit.html">K-Sunscreen &amp; US FDA OTC Monograph M020: Audit of Amazon Top 100 vs Korean Formulas</a></h3>
+      <p>Direct ingredient audit of 15 Korean sunscreen products in the US Amazon Top 100 (Oct 2026) vs Korean domestic formulations under US FDA OTC Monograph M020 (17 permitted UV filters).</p>
       <div class="card-links">
-        <a href="https://yumingming.tistory.com/235" target="_blank" rel="noopener">Full Article (/235) ↗</a>
-        <a href="./benchmarks.html#biotech">Key Findings</a>
+        <a href="./posts/k-sunscreen-fda-otc-m020-audit.html">English Brief →</a>
+        <a href="https://yumingming.tistory.com/235?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="card_235">Full Blog (Auto-EN) ↗</a>
+        <a href="./benchmarks.html">Fact Table</a>
       </div>
     </article>
   </div>
 
-  
-  <h2 class="sec-title">15 Open English Technical Briefs (AI-Search &amp; Global Index)</h2>
+  <h2 class="sec-title">15 Open English Technical Briefs (Global &amp; AI Search Index)</h2>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>ID</th><th>English Brief (Open Crawl)</th><th>Full Korean Post</th></tr></thead>
-      <tbody><tr><td><code>CB-047</code></td><td><a href="./posts/16s-differential-abundance-benchmark.html"><strong>ANCOM-BC2 vs MaAsLin 3 vs ALDEx2 vs DESeq2: 0 to 49 Significant OTUs on the Same 16S Dataset</strong></a></td><td><a href="https://yumingming.tistory.com/234" target="_blank" rel="noopener">Korean /234 ↗</a></td></tr><tr><td><code>CB-046</code></td><td><a href="./posts/deseq2-interaction-lrt-pitfalls.html"><strong>DESeq2 Interaction Term &amp; LRT: 3 Silent Interpretation Traps That Run Without Errors</strong></a></td><td><a href="https://yumingming.tistory.com/233" target="_blank" rel="noopener">Korean /233 ↗</a></td></tr><tr><td><code>CB-045</code></td><td><a href="./posts/rnaseq-deg-12-errors-troubleshooting.html"><strong>12 Reproducible RNA-seq DEG Errors in DESeq2, edgeR, and limma (With Runnable Fixes)</strong></a></td><td><a href="https://yumingming.tistory.com/231" target="_blank" rel="noopener">Korean /231 ↗</a></td></tr><tr><td><code>CB-013</code></td><td><a href="./posts/edger-vs-deseq2-vs-limma-voom.html"><strong>DESeq2 vs edgeR vs limma-voom: Why Results Diverge—and Converge—on the Same RNA-seq Data</strong></a></td><td><a href="https://yumingming.tistory.com/88" target="_blank" rel="noopener">Korean /88 ↗</a></td></tr><tr><td><code>CB-004</code></td><td><a href="./posts/deseq2-rnaseq-airway-workflow.html"><strong>DESeq2 Practical Workflow on Bioconductor airway: Counts to Shrunken Volcano Plot</strong></a></td><td><a href="https://yumingming.tistory.com/32" target="_blank" rel="noopener">Korean /32 ↗</a></td></tr><tr><td><code>CB-032</code></td><td><a href="./posts/pydeseq2-python-rnaseq-guide.html"><strong>PyDESeq2 0.7.0 vs R DESeq2 Parity Benchmark on airway RNA-seq Data</strong></a></td><td><a href="https://yumingming.tistory.com/154" target="_blank" rel="noopener">Korean /154 ↗</a></td></tr><tr><td><code>CB-011</code></td><td><a href="./posts/wgcna-coexpression-network-guide.html"><strong>WGCNA Co-expression Network Analysis in R: GTEx Brain Walkthrough &amp; Why Not to Input Only DEGs</strong></a></td><td><a href="https://yumingming.tistory.com/84" target="_blank" rel="noopener">Korean /84 ↗</a></td></tr><tr><td><code>CB-005</code></td><td><a href="./posts/clusterprofiler-go-kegg-gsea-guide.html"><strong>clusterProfiler in R: GO, KEGG, ORA vs GSEA Enrichment on RNA-seq Results</strong></a></td><td><a href="https://yumingming.tistory.com/37" target="_blank" rel="noopener">Korean /37 ↗</a></td></tr><tr><td><code>RN-037</code></td><td><a href="./posts/virtual-cell-challenge-2026-review.html"><strong>Virtual Cell Challenge (2025–2026): Why the #1 AI Perturbation Model Scored 0.44</strong></a></td><td><a href="https://yumingming.tistory.com/221" target="_blank" rel="noopener">Korean /221 ↗</a></td></tr><tr><td><code>IW-046</code></td><td><a href="./posts/olix-asirna-molecular-evolution.html"><strong>OliX Pharmaceuticals 17-Year Evolution: Why Clinical cp-asiRNA Differs From 2009 asiRNA</strong></a></td><td><a href="https://yumingming.tistory.com/237" target="_blank" rel="noopener">Korean /237 ↗</a></td></tr><tr><td><code>IW-045</code></td><td><a href="./posts/k-sunscreen-fda-otc-m020-audit.html"><strong>K-Sunscreen &amp; US FDA OTC Monograph M020: Audit of Amazon Top 100 vs Korean Formulas</strong></a></td><td><a href="https://yumingming.tistory.com/235" target="_blank" rel="noopener">Korean /235 ↗</a></td></tr><tr><td><code>RN-041</code></td><td><a href="./posts/intismeran-mrna-4157-melanoma-phase3.html"><strong>Intismeran (mRNA-4157) Melanoma Phase 3 (INTerpath-001): Overall HR 0.58 vs First 6 Months HR 0.99</strong></a></td><td><a href="https://yumingming.tistory.com/236" target="_blank" rel="noopener">Korean /236 ↗</a></td></tr><tr><td><code>RN-039</code></td><td><a href="./posts/alternative-rna-decoding-nature-2026.html"><strong>Alternative RNA Decoding (Nature 2026, 8,746 Substitutions): What Is Solid vs Still Unresolved</strong></a></td><td><a href="https://yumingming.tistory.com/229" target="_blank" rel="noopener">Korean /229 ↗</a></td></tr><tr><td><code>BG-047</code></td><td><a href="./posts/clinical-trials-phase-1-2-3-statistics.html"><strong>Clinical Trials Phase 1, 2, 3 Differences: Real Medians From 25,095 Completed Trials</strong></a></td><td><a href="https://yumingming.tistory.com/74" target="_blank" rel="noopener">Korean /74 ↗</a></td></tr><tr><td><code>BG-085</code></td><td><a href="./posts/ihc-vs-if-immunostaining-guide.html"><strong>IHC vs IF (Immunohistochemistry vs Immunofluorescence): Principle, Protocol &amp; Clinical Biomarkers</strong></a></td><td><a href="https://yumingming.tistory.com/181" target="_blank" rel="noopener">Korean /181 ↗</a></td></tr></tbody>
+      <thead><tr><th>ID</th><th>English Brief (Open Crawl)</th><th>GitHub Code</th><th>Full Blog</th></tr></thead>
+      <tbody><tr><td><code>CB-047</code></td><td><a href="./posts/16s-differential-abundance-benchmark.html"><strong>ANCOM-BC2 vs MaAsLin 3 vs ALDEx2 vs DESeq2: 0 to 49 Significant OTUs on the Same 16S Dataset</strong></a></td><td><a class="pill pill-code" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/blob/main/03-microbiome-16s/CB-047-microbiome-da-tools/post_code.R" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="tbl_CB-047">post_code.R ↗</a></td><td><div class="link-stack"><a href="https://yumingming.tistory.com/234?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="tbl_en_234"><strong>Auto-EN ↗</strong></a><span class="muted-sm">·</span><a class="muted-sm" href="https://yumingming.tistory.com/234" target="_blank" rel="noopener">KR</a></div></td></tr><tr><td><code>CB-046</code></td><td><a href="./posts/deseq2-interaction-lrt-pitfalls.html"><strong>DESeq2 Interaction Term &amp; LRT: 3 Silent Interpretation Traps That Run Without Errors</strong></a></td><td><a class="pill pill-code" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/blob/main/01-rnaseq-deg/CB-046-deseq2-interaction-lrt/post_code.R" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="tbl_CB-046">post_code.R ↗</a></td><td><div class="link-stack"><a href="https://yumingming.tistory.com/233?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="tbl_en_233"><strong>Auto-EN ↗</strong></a><span class="muted-sm">·</span><a class="muted-sm" href="https://yumingming.tistory.com/233" target="_blank" rel="noopener">KR</a></div></td></tr><tr><td><code>CB-045</code></td><td><a href="./posts/rnaseq-deg-12-errors-troubleshooting.html"><strong>12 Reproducible RNA-seq DEG Errors in DESeq2, edgeR, and limma (With Runnable Fixes)</strong></a></td><td><a class="pill pill-code" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/tree/main/01-rnaseq-deg/CB-045-deg-troubleshooting" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="tbl_CB-045">24 scripts ↗</a></td><td><div class="link-stack"><a href="https://yumingming.tistory.com/231?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="tbl_en_231"><strong>Auto-EN ↗</strong></a><span class="muted-sm">·</span><a class="muted-sm" href="https://yumingming.tistory.com/231" target="_blank" rel="noopener">KR</a></div></td></tr><tr><td><code>CB-013</code></td><td><a href="./posts/edger-vs-deseq2-vs-limma-voom.html"><strong>DESeq2 vs edgeR vs limma-voom: Why Results Diverge—and Converge—on the Same RNA-seq Data</strong></a></td><td><a class="pill pill-code" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/blob/main/01-rnaseq-deg/CB-013-limma-voom/post_code.R" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="tbl_CB-013">post_code.R ↗</a></td><td><div class="link-stack"><a href="https://yumingming.tistory.com/88?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="tbl_en_88"><strong>Auto-EN ↗</strong></a><span class="muted-sm">·</span><a class="muted-sm" href="https://yumingming.tistory.com/88" target="_blank" rel="noopener">KR</a></div></td></tr><tr><td><code>CB-004</code></td><td><a href="./posts/deseq2-rnaseq-airway-workflow.html"><strong>DESeq2 Practical Workflow on Bioconductor airway: Counts to Shrunken Volcano Plot</strong></a></td><td><a class="pill pill-code" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/blob/main/01-rnaseq-deg/CB-004-deseq2/deseq2_airway.R" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="tbl_CB-004">deseq2_airway.R ↗</a></td><td><div class="link-stack"><a href="https://yumingming.tistory.com/32?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="tbl_en_32"><strong>Auto-EN ↗</strong></a><span class="muted-sm">·</span><a class="muted-sm" href="https://yumingming.tistory.com/32" target="_blank" rel="noopener">KR</a></div></td></tr><tr><td><code>CB-032</code></td><td><a href="./posts/pydeseq2-python-rnaseq-guide.html"><strong>PyDESeq2 0.7.0 vs R DESeq2 Parity Benchmark on airway RNA-seq Data</strong></a></td><td><a class="pill pill-code" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/blob/main/01-rnaseq-deg/CB-032-pydeseq2/pydeseq2_airway.py" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="tbl_CB-032">pydeseq2_airway.py ↗</a></td><td><div class="link-stack"><a href="https://yumingming.tistory.com/154?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="tbl_en_154"><strong>Auto-EN ↗</strong></a><span class="muted-sm">·</span><a class="muted-sm" href="https://yumingming.tistory.com/154" target="_blank" rel="noopener">KR</a></div></td></tr><tr><td><code>CB-011</code></td><td><a href="./posts/wgcna-coexpression-network-guide.html"><strong>WGCNA Co-expression Network Analysis in R: GTEx Brain Walkthrough &amp; Why Not to Input Only DEGs</strong></a></td><td><a class="pill pill-code" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/tree/main/02-pathway-network" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="tbl_CB-011">Folder ↗</a></td><td><div class="link-stack"><a href="https://yumingming.tistory.com/84?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="tbl_en_84"><strong>Auto-EN ↗</strong></a><span class="muted-sm">·</span><a class="muted-sm" href="https://yumingming.tistory.com/84" target="_blank" rel="noopener">KR</a></div></td></tr><tr><td><code>CB-005</code></td><td><a href="./posts/clusterprofiler-go-kegg-gsea-guide.html"><strong>clusterProfiler in R: GO, KEGG, ORA vs GSEA Enrichment on RNA-seq Results</strong></a></td><td><a class="pill pill-code" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/blob/main/02-pathway-network/CB-005-clusterprofiler/run_post_code.R" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="tbl_CB-005">run_post_code.R ↗</a></td><td><div class="link-stack"><a href="https://yumingming.tistory.com/37?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="tbl_en_37"><strong>Auto-EN ↗</strong></a><span class="muted-sm">·</span><a class="muted-sm" href="https://yumingming.tistory.com/37" target="_blank" rel="noopener">KR</a></div></td></tr><tr><td><code>RN-037</code></td><td><a href="./posts/virtual-cell-challenge-2026-review.html"><strong>Virtual Cell Challenge (2025–2026): Why the #1 AI Perturbation Model Scored 0.44</strong></a></td><td><span class="muted-sm">Literature audit</span></td><td><div class="link-stack"><a href="https://yumingming.tistory.com/221?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="tbl_en_221"><strong>Auto-EN ↗</strong></a><span class="muted-sm">·</span><a class="muted-sm" href="https://yumingming.tistory.com/221" target="_blank" rel="noopener">KR</a></div></td></tr><tr><td><code>IW-046</code></td><td><a href="./posts/olix-asirna-molecular-evolution.html"><strong>OliX Pharmaceuticals 17-Year Evolution: Why Clinical cp-asiRNA Differs From 2009 asiRNA</strong></a></td><td><span class="muted-sm">Literature audit</span></td><td><div class="link-stack"><a href="https://yumingming.tistory.com/237?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="tbl_en_237"><strong>Auto-EN ↗</strong></a><span class="muted-sm">·</span><a class="muted-sm" href="https://yumingming.tistory.com/237" target="_blank" rel="noopener">KR</a></div></td></tr><tr><td><code>IW-045</code></td><td><a href="./posts/k-sunscreen-fda-otc-m020-audit.html"><strong>K-Sunscreen &amp; US FDA OTC Monograph M020: Audit of Amazon Top 100 vs Korean Formulas</strong></a></td><td><span class="muted-sm">Literature audit</span></td><td><div class="link-stack"><a href="https://yumingming.tistory.com/235?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="tbl_en_235"><strong>Auto-EN ↗</strong></a><span class="muted-sm">·</span><a class="muted-sm" href="https://yumingming.tistory.com/235" target="_blank" rel="noopener">KR</a></div></td></tr><tr><td><code>RN-041</code></td><td><a href="./posts/intismeran-mrna-4157-melanoma-phase3.html"><strong>Intismeran (mRNA-4157) Melanoma Phase 3 (INTerpath-001): Overall HR 0.58 vs First 6 Months HR 0.99</strong></a></td><td><span class="muted-sm">Literature audit</span></td><td><div class="link-stack"><a href="https://yumingming.tistory.com/236?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="tbl_en_236"><strong>Auto-EN ↗</strong></a><span class="muted-sm">·</span><a class="muted-sm" href="https://yumingming.tistory.com/236" target="_blank" rel="noopener">KR</a></div></td></tr><tr><td><code>RN-039</code></td><td><a href="./posts/alternative-rna-decoding-nature-2026.html"><strong>Alternative RNA Decoding (Nature 2026, 8,746 Substitutions): What Is Solid vs Still Unresolved</strong></a></td><td><span class="muted-sm">Literature audit</span></td><td><div class="link-stack"><a href="https://yumingming.tistory.com/229?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="tbl_en_229"><strong>Auto-EN ↗</strong></a><span class="muted-sm">·</span><a class="muted-sm" href="https://yumingming.tistory.com/229" target="_blank" rel="noopener">KR</a></div></td></tr><tr><td><code>BG-047</code></td><td><a href="./posts/clinical-trials-phase-1-2-3-statistics.html"><strong>Clinical Trials Phase 1, 2, 3 Differences: Real Medians From 25,095 Completed Trials</strong></a></td><td><span class="muted-sm">Literature audit</span></td><td><div class="link-stack"><a href="https://yumingming.tistory.com/74?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="tbl_en_74"><strong>Auto-EN ↗</strong></a><span class="muted-sm">·</span><a class="muted-sm" href="https://yumingming.tistory.com/74" target="_blank" rel="noopener">KR</a></div></td></tr><tr><td><code>BG-085</code></td><td><a href="./posts/ihc-vs-if-immunostaining-guide.html"><strong>IHC vs IF (Immunohistochemistry vs Immunofluorescence): Principle, Protocol &amp; Clinical Biomarkers</strong></a></td><td><span class="muted-sm">Literature audit</span></td><td><div class="link-stack"><a href="https://yumingming.tistory.com/181?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="tbl_en_181"><strong>Auto-EN ↗</strong></a><span class="muted-sm">·</span><a class="muted-sm" href="https://yumingming.tistory.com/181" target="_blank" rel="noopener">KR</a></div></td></tr></tbody>
     </table>
   </div>
 
-  <h2 class="sec-title">Structured Learning Paths (Full Guides on Blog)</h2>
+  <h2 class="sec-title">Structured Learning Paths (Auto-EN Full Guides on Blog)</h2>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Track</th><th>Scope</th><th>Start Post</th></tr></thead>
+      <thead><tr><th>Track</th><th>Scope</th><th>Start Guide (Auto-EN)</th><th>GitHub Folder</th></tr></thead>
       <tbody>
-        <tr><td><strong>RNA-seq Differential Expression</strong></td><td>FastQC/fastp → STAR → featureCounts → Normalization → PCA → DESeq2/edgeR/limma → Volcano → GO/GSEA</td><td><a href="https://yumingming.tistory.com/32" target="_blank" rel="noopener">DESeq2 Practical Guide (/32) ↗</a></td></tr>
-        <tr><td><strong>16S Microbiome Analysis</strong></td><td>16S Principles → QIIME2/DADA2 → Alpha/Beta Diversity → phyloseq → 4-Tool DA Benchmark</td><td><a href="https://yumingming.tistory.com/42" target="_blank" rel="noopener">16S Sequencing (/42) ↗</a></td></tr>
-        <tr><td><strong>Single-Cell &amp; AI Biology</strong></td><td>scRNA-seq → UMAP → Seurat/Scanpy → Batch Correction → monocle3 → AlphaFold → Virtual Cell</td><td><a href="https://yumingming.tistory.com/221" target="_blank" rel="noopener">Virtual Cell AI (/221) ↗</a></td></tr>
-        <tr><td><strong>RNA Therapeutics &amp; Gene Editing</strong></td><td>siRNA (9 FDA drugs) → ASO → mRNA Cancer Vaccines → CRISPR → Base &amp; Prime Editing Clinical Trials</td><td><a href="https://yumingming.tistory.com/25" target="_blank" rel="noopener">siRNA Therapeutics (/25) ↗</a></td></tr>
+        <tr><td><strong>RNA-seq Differential Expression</strong></td><td>FastQC/fastp → STAR → featureCounts → Normalization → PCA → DESeq2/edgeR/limma → Volcano → GO/GSEA</td><td><a href="https://yumingming.tistory.com/32?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="path_rnaseq">DESeq2 Practical Guide ↗</a></td><td><a class="pill pill-code" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/tree/main/01-rnaseq-deg" target="_blank" rel="noopener">01-rnaseq-deg ↗</a></td></tr>
+        <tr><td><strong>16S Microbiome Analysis</strong></td><td>16S Principles → QIIME2/DADA2 → Alpha/Beta Diversity → phyloseq → 4-Tool DA Benchmark</td><td><a href="https://yumingming.tistory.com/42?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="path_16s">16S Sequencing Guide ↗</a></td><td><a class="pill pill-code" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/tree/main/03-microbiome-16s" target="_blank" rel="noopener">03-microbiome-16s ↗</a></td></tr>
+        <tr><td><strong>Pathway &amp; Co-expression Networks</strong></td><td>clusterProfiler (GO/KEGG/ORA/GSEA) → GSVA Pathway Scores → WGCNA Co-expression</td><td><a href="https://yumingming.tistory.com/37?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="path_pathway">clusterProfiler Guide ↗</a></td><td><a class="pill pill-code" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab/tree/main/02-pathway-network" target="_blank" rel="noopener">02-pathway-network ↗</a></td></tr>
+        <tr><td><strong>RNA Therapeutics &amp; AI Biology</strong></td><td>siRNA (9 FDA drugs) → mRNA Cancer Vaccines → Prime Editing → Virtual Cell AI Challenge</td><td><a href="https://yumingming.tistory.com/221?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="path_ai">Virtual Cell AI Review ↗</a></td><td><a class="pill pill-brief" href="./posts/virtual-cell-challenge-2026-review.html">EN Brief →</a></td></tr>
       </tbody>
     </table>
   </div>
+  <section class="sub-banner" aria-label="Subscribe and follow">
+    <div>
+      <strong>Get new bioinformatics benchmarks &amp; verified R/Python scripts by email</strong>
+      <p>Free RSS-to-email alerts via Follow.it — plus full auto-translated English articles on the main blog.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-accent" href="https://follow.it/yumingming-s-bio-lab?leanpub" target="_blank" rel="noopener" data-ev="hub_email_alert_click" data-label="banner">✉ Subscribe to Email Alerts ↗</a>
+      <a class="btn" href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab" target="_blank" rel="noopener" data-ev="hub_to_github_click" data-label="banner">GitHub Repo ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/minjae-yu/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </section>
 </main>
-
 <footer>
   <div class="wrap footer-row">
     <div><strong>Pipette &amp; Pipeline</strong> · Verified Bioinformatics Code &amp; Primary-Literature Reviews</div>
     <div>
-      <a href="https://yumingming.tistory.com/" target="_blank" rel="noopener">Tistory Blog</a> ·
-      <a href="https://yumingming.tistory.com/rss" target="_blank" rel="noopener">RSS</a> ·
+      <a href="https://yumingming.tistory.com/?lang=en" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="footer_en">Blog (Auto-EN)</a> ·
+      <a href="https://yumingming.tistory.com/" target="_blank" rel="noopener" data-ev="hub_to_blog_click" data-label="footer_kr">Blog (KR)</a> ·
+      <a href="https://github.com/minjaeyu719/Yumingming-s-Bio-Lab" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://follow.it/yumingming-s-bio-lab?leanpub" target="_blank" rel="noopener" data-ev="hub_email_alert_click" data-label="footer">Email Alerts</a> ·
+      <a href="https://www.linkedin.com/in/minjae-yu/" target="_blank" rel="noopener">LinkedIn</a> ·
       <a href="./llms.txt">llms.txt</a> ·
-      <a href="./llms-full.txt">llms-full.txt</a> ·
-      <a href="./robots.txt">robots.txt</a>
+      <a href="./sitemap.xml">sitemap.xml</a>
     </div>
   </div>
 </footer>
