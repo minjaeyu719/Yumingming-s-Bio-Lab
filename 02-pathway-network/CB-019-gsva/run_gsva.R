@@ -1,0 +1,57 @@
+# CB-019: GSVA로 샘플별 경로 활성 점수 매기기 (R 실전)
+# Tutorial: https://yumingming.tistory.com/102
+# Blog: Yumingming's Bio Lab (Pipette & Pipeline)
+
+# /102 본문 코드를 그대로 실행하고 그림 자료를 저장한다 (2026-12-29)
+suppressPackageStartupMessages({library(airway); library(DESeq2); library(org.Hs.eg.db)})
+data(airway)
+dds <- DESeqDataSet(airway, design = ~ cell + dex)
+dds$dex <- relevel(dds$dex, ref = "untrt")
+dds <- dds[rowSums(counts(dds)) >= 10, ]
+vsd  <- vst(dds, blind = FALSE)
+expr <- assay(vsd)
+sym  <- mapIds(org.Hs.eg.db, keys = rownames(expr), keytype = "ENSEMBL", column = "SYMBOL", multiVals = "first")
+keep <- !is.na(sym)
+expr <- expr[keep, ]; sym <- sym[keep]
+ord  <- order(rowMeans(expr), decreasing = TRUE)
+expr <- expr[ord, ]; sym <- sym[ord]
+expr <- expr[!duplicated(sym), ]
+rownames(expr) <- sym[!duplicated(sym)]
+group <- dds$dex; cell <- dds$cell
+dim(expr); expr[1:3, 1:4]
+library(msigdbr)
+h_df <- msigdbr(species = "Homo sapiens", collection = "H")
+gene_sets <- split(h_df$gene_symbol, h_df$gs_name)
+length(gene_sets); gene_sets[["HALLMARK_INFLAMMATORY_RESPONSE"]][1:5]
+cat("hallmark unique", length(unique(unlist(gene_sets))), "overlap", length(intersect(rownames(expr), unlist(gene_sets))), "\n")
+print(c("ncbi_gene","entrez_gene") %in% names(h_df))
+print(try(names(msigdbr(species="Homo sapiens", category="H"))[1:3]))
+library(GSVA)
+gsva_par <- gsvaParam(exprData = expr, geneSets = gene_sets, minSize = 5, maxSize = 500, kcdf = "Gaussian")
+es <- gsva(gsva_par); dim(es); round(es[1:3, 1:4], 2)
+print(range(es)); print(quantile(es, c(.05,.25,.5,.75,.95)))
+print(colData(dds)[,c("cell","dex")])
+cat("sizes\n"); print(range(sapply(gene_sets, function(g) sum(g %in% rownames(expr)))))
+library(limma)
+design <- model.matrix(~ cell + group)
+fit <- eBayes(lmFit(es, design))
+tt <- topTable(fit, coef = "grouptrt", number = 5)
+signif(tt[, c("logFC", "AveExpr", "t", "P.Value", "adj.P.Val")], 3)
+ta <- topTable(fit, coef = "grouptrt", number = Inf)
+cat("sig", sum(ta$adj.P.Val < .05), "up", sum(ta$adj.P.Val < .05 & ta$logFC>0), "\n")
+print(signif(ta[1:20, c("logFC","adj.P.Val")],3))
+gsva_p <- apply(es, 1, function(x) t.test(x ~ group)$p.value); print(sum(p.adjust(gsva_p,"BH")<.05)); print(sum(gsva_p<.05))
+z <- t(scale(t(es))); h <- hclust(dist(t(z)), "ward.D2"); print(cutree(h,2)); print(h$merge)
+library(pheatmap)
+ann_col <- data.frame(group = group, cell = cell, row.names = colnames(es))
+png("pheatmap.png",1100,1300,res=110)
+pheatmap(es, scale="row", annotation_col=ann_col, show_rownames=TRUE, clustering_method="ward.D2", main="GSVA")
+dev.off()
+ss_par <- ssgseaParam(exprData = expr, geneSets = gene_sets, minSize = 5, maxSize = 500)
+es_ss <- gsva(ss_par); print(dim(es_ss)); print(range(es_ss))
+fs <- eBayes(lmFit(es_ss, design)); print(topTable(fs, coef="grouptrt", number=5)[,c("logFC","adj.P.Val")])
+cat("cor logFC", cor(fs$coef[,"grouptrt"], fit$coef[,"grouptrt"]), "\n")
+save(expr, gene_sets, es, ta, group, cell, es_ss, file="run.RData")
+write.csv(data.frame(pathway=rownames(ta), ta), "limma_all.csv", row.names=FALSE)
+write.csv(es, "es.csv")
+sessionInfo()$otherPkgs |> sapply(\(p) p$Version) |> print()

@@ -1,0 +1,31 @@
+# CB-012: GEOquery로 GEO 공개 발현 데이터 받아서 재분석하기 (R 실전)
+# Tutorial: https://yumingming.tistory.com/87
+# Blog: Yumingming's Bio Lab (Pipette & Pipeline)
+
+suppressMessages(library(Biobase)); suppressMessages(library(limma))
+data(sample.ExpressionSet); x <- exprs(sample.ExpressionSet)
+cat(as.character(packageVersion("Biobase")),"\n"); print(dim(x)); print(annotation(sample.ExpressionSet)); print(range(x)); print(quantile(x)); print(quantile(x),digits=4)
+print(sum(x<=0)); print(mean(x<=0)); print(sum(rowSums(x<=0)>0)); print(sum(x<= -1)); print(sum(x>100)/length(x))
+y<-x; y[x<=0]<-NA; y<-log2(y); print(quantile(y,na.rm=TRUE)); print(sum(complete.cases(y)))
+suppressWarnings(z<-log2(x+1)); print(sum(is.nan(z))); print(range(z,na.rm=TRUE)); print(sum(is.infinite(z)))
+print(which(x==min(x),arr.ind=TRUE)); print(which(x==max(x),arr.ind=TRUE))
+print(apply(x[,1:4],2,quantile))
+write.csv(x,"sample_expressionset.csv")
+suppressMessages(library(DESeq2)); set.seed(1)
+counts<-matrix(rnbinom(1000*18,mu=100,size=10),1000,dimnames=list(paste0("g",1:1000),paste0("MW",1:18)))
+tissue <- factor(rep(c("Cornea", "Limbus", "Sclera"), each = 6))
+group <- factor(rep(rep(c("mock", "CoV2"), each = 3), times = 3), levels = c("mock", "CoV2"))
+coldata <- data.frame(tissue, group, row.names = colnames(counts)); print(coldata); print(table(tissue,group))
+dds <- DESeqDataSetFromMatrix(countData = counts, colData = coldata, design = ~ tissue + group)
+dds <- DESeq(dds,quiet=TRUE); print(head(results(dds),2))
+print(system.file(package="hgu133a.db")); print(system.file(package="airway"))
+## 본문 5절 코드와 8절 limma 코드의 실행 확인(예제 자료)
+expr <- exprs(sample.ExpressionSet)
+if (max(expr, na.rm = TRUE) > 100) {
+  expr[which(expr <= 0)] <- NA
+  expr <- log2(expr)
+}
+print(quantile(expr, na.rm = TRUE)); print(sum(is.na(expr))); print(mean(exprs(sample.ExpressionSet) >= 0 & exprs(sample.ExpressionSet) < 500))
+group <- factor(rep(c("Normal","Tumor"), 13)); design <- model.matrix(~ group)
+print(head(topTable(eBayes(lmFit(expr, design)), coef = 2, number = 10), 2)); print(nrow(expr[complete.cases(expr), ]))
+pdf(NULL); boxplot(expr[, 1:10], las = 2, main = "Sample distributions (log2)")

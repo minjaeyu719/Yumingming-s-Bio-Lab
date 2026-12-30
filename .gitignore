@@ -1,0 +1,31 @@
+# R / Bioconductor
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+*.rds
+*.rda
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Bioinformatics large data outputs
+*.fastq
+*.fastq.gz
+*.fq.gz
+*.bam
+*.bam.bai
+*.sam
+*.vcf.gz
+*.bigWig
+*.bw
+results/
+out/
+
+# OS
+.DS_Store
+Thumbs.db
